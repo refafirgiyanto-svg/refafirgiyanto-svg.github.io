@@ -357,6 +357,60 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 .tf-stats span{display:flex;flex-direction:column;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,var(--sc) 10%,var(--sheet));border:1px solid color-mix(in srgb,var(--sc) 25%,var(--rule));font-size:.74rem;color:var(--muted);line-height:1.25;min-width:96px}
 .tf-stats b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--sc)}
 .tf-src{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:.82rem}
+
+/* ===== Profil, refined ===== */
+#profil .pf{grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.pf-side{position:sticky;top:92px;display:grid;gap:14px}
+.pf-photo{margin:0;position:relative;padding:8px;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;box-shadow:0 22px 40px -30px rgba(22,48,42,.55);transform:rotate(-1.2deg)}
+.pf-photo::after{content:"";position:absolute;top:-8px;left:50%;width:58px;height:16px;margin-left:-29px;background:color-mix(in srgb,var(--pollen) 30%,transparent);transform:rotate(2deg)}
+.pf-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:3px}
+.pf-card{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--sc);border-radius:6px;padding:14px 14px 12px;font-size:.84rem}
+.pf-card > b{display:block;font-family:var(--display);font-weight:400;font-size:1.02rem;line-height:1.25}
+.pf-card > span{display:block;color:var(--muted);margin:2px 0 10px}
+.pf-card dl{margin:0;display:grid;gap:8px;border-top:1px dashed var(--rule);padding-top:10px}
+.pf-card dt{font-size:.72rem;color:var(--sc);font-weight:600}
+.pf-card dd{margin:0;overflow-wrap:anywhere}
+.pf-card a[href^="mailto"]{font-size:.76rem;letter-spacing:-.01em}
+.pf-card a{color:inherit;text-decoration-color:color-mix(in srgb,var(--sc) 45%,transparent);text-underline-offset:3px}
+.pf-card a:hover{color:var(--sc)}
+.pf-lead p:first-child{font-family:var(--display);font-size:1.28rem;line-height:1.5;color:var(--ink);max-width:34em}
+.pf-lead p + p{color:var(--muted)}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.pf-panel{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:22px 22px 20px}
+.pf-panel h3,.pf-interest h3{font-family:var(--display);font-weight:400;font-size:1.22rem;color:var(--sc);margin:0 0 16px}
+.pf-sub{margin-top:26px!important}
+.pf-wide{margin-top:18px}
+.pf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pf-head h3{margin:0}
+.pf-head span{font-size:.82rem;color:var(--muted)}
+.pf-interest{margin-top:36px}
+/* stem timeline: a plant stem with leaf nodes */
+.stem{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:18px}
+.stem::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--sc),color-mix(in srgb,var(--sc) 15%,transparent))}
+.stem li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.stem .node{position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:12px 0 12px 0;background:var(--sheet);border:2px solid var(--sc);transform:rotate(-45deg)}
+.stem li:first-child .node{background:var(--sc)}
+.stem .y{font-family:var(--mono);font-size:.78rem;color:var(--sc);padding-top:3px}
+.stem b{display:block;font-weight:600;line-height:1.35}
+.stem small{display:block;color:var(--muted);font-size:.84rem;margin-top:3px}
+.stem i:not(.node){display:block;font-size:.84rem;margin-top:6px;color:var(--muted)}
+#profil .roles{gap:14px}
+#profil .roles li{padding:0 0 12px 18px;border-bottom:1px dashed var(--rule)}
+#profil .roles li:last-child{border-bottom:0;padding-bottom:0}
+#profil .roles li::before{top:.55em;width:9px;height:9px;border-radius:9px 0 9px 0;transform:rotate(-45deg);background:color-mix(in srgb,var(--sc) 20%,var(--sheet))}
+#profil .chips{gap:10px}
+#profil .chip{font-size:.85rem;padding:7px 14px}
+.pf-dik{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;padding-left:0}
+.pf-dik::before{display:none}
+.pf-dik li{padding-left:22px;grid-template-columns:44px minmax(0,1fr)}
+.pf-dik .node{left:0}
+.pf-dik.clip li:nth-child(n+7){display:none}
+.pf-more{all:unset;cursor:pointer;margin-top:18px;font-size:.86rem;font-weight:600;color:var(--sc);padding:8px 14px;border:1px solid color-mix(in srgb,var(--sc) 35%,var(--rule));border-radius:999px}
+.pf-more:hover{background:color-mix(in srgb,var(--sc) 10%,var(--sheet))}
+.pf-more:focus-visible{outline:2px solid var(--sc);outline-offset:2px}
+@media (max-width:980px){.pf-grid{grid-template-columns:1fr}.pf-dik{grid-template-columns:1fr}}
+@media (max-width:860px){#profil .pf{grid-template-columns:1fr;gap:28px}.pf-side{position:static;grid-template-columns:150px minmax(0,1fr);align-items:start}.pf-lead p:first-child{font-size:1.15rem}}
+@media (max-width:520px){.pf-side{grid-template-columns:1fr}.pf-photo{max-width:220px}.stem li{grid-template-columns:1fr;gap:2px}.pf-panel{padding:18px 16px}}
 </style>
 
 </head>
@@ -449,22 +503,34 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
   <section class="s sec" id="profil" style="--sc:var(--c-profil)">
     <div class="wrap">
       <div class="sh"><div class="num"><span>01</span><em>Profil</em></div><div><h2>Tentang saya</h2><div class="facts"><span>S2 Institut Pertanian Bogor</span><span>Lektor · III/d</span><span>Kepala UPA PTT Polije</span><span>SINTA ID 6096230</span></div></div></div>
-      <div class="body">
-        <div class="side"><figure class="sidephoto"><img src="img/toga.jpg" alt="Refa Firgiyanto mengenakan toga" loading="lazy" width="540" height="675"><figcaption>Ir. Refa Firgiyanto, S.P., M.Si.</figcaption></figure></div>
-        <div>
-          <div class="prose">
+      <div class="body pf">
+        <aside class="side pf-side">
+          <figure class="pf-photo"><img src="img/toga.jpg" alt="Refa Firgiyanto mengenakan toga wisuda" loading="lazy" width="540" height="675"></figure>
+          <div class="pf-card">
+            <b>Ir. Refa Firgiyanto, S.P., M.Si.</b>
+            <span>Lektor, Agronomi dan Hortikultura</span>
+            <dl>
+              <dt>Unit</dt><dd>Jurusan Produksi Pertanian, Politeknik Negeri Jember</dd>
+              <dt>Email</dt><dd><a href="mailto:refa_firgiyanto@polije.ac.id">refa_firgiyanto@polije.ac.id</a></dd>
+              <dt>Profil</dt><dd><a href="https://scholar.google.com/citations?user=1ZRCtA8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://sinta.kemdiktisaintek.go.id/authors/profile/6096230" target="_blank" rel="noopener">SINTA</a></dd>
+            </dl>
+          </div>
+        </aside>
+        <div class="pf-main">
+          <div class="prose pf-lead">
             <p>Saya menempuh S1 Agroteknologi di Universitas Jenderal Soedirman dan S2 Agronomi dan Hortikultura di Institut Pertanian Bogor. Di Politeknik Negeri Jember saya membina mahasiswa D3 Produksi Tanaman Hortikultura dan mengelola kebun praktik serta Teaching Factory (TEFA) kampus.</p>
             <p>Penelitian saya berangkat dari kebutuhan lapangan: memperbaiki teknik perbanyakan krisan, anggrek Vanda, pisang, dan nanas secara in vitro; memanfaatkan pupuk organik, biochar, dan mikroba tanah untuk tanaman hortikultura dan pegagan; serta menerapkan pertanian presisi berbasis IoT, kecerdasan buatan, dan tenaga surya bersama mitra industri dan kelompok tani. Hasilnya saya bawa kembali ke masyarakat melalui pengabdian di sentra jeruk, durian, mangga, kopi, dan jamur di Jember dan sekitarnya.</p>
           </div>
-          <div class="cols">
-            <div class="block">
+
+          <div class="pf-grid">
+            <div class="pf-panel">
               <h3>Pendidikan</h3>
-              <ul class="edu">
-                <li><span class="y">2013–2015</span><div><b>S2 Agronomi dan Hortikultura</b><small>Institut Pertanian Bogor</small><i>Tesis: Pertumbuhan dan ketahanan terhadap penyakit busuk lunak pada anggrek Phalaenopsis dengan pemupukan dan asam salisilat</i></div></li>
-                <li><span class="y">2008–2012</span><div><b>S1 Agroteknologi</b><small>Universitas Jenderal Soedirman</small><i>Skripsi: Kajian pertumbuhan bibit belimbing (Averrhoa carambola L.) pada pemberian beberapa dosis pupuk majemuk NPK dan pupuk daun</i></div></li>
-              </ul>
+              <ol class="stem ">
+                <li><i class="node" aria-hidden="true"></i><span class="y">2013–2015</span><div><b>S2 Agronomi dan Hortikultura</b><small>Institut Pertanian Bogor</small><i>Tesis: Pertumbuhan dan ketahanan terhadap penyakit busuk lunak pada anggrek Phalaenopsis dengan pemupukan dan asam salisilat</i></div></li>
+                <li><i class="node" aria-hidden="true"></i><span class="y">2008–2012</span><div><b>S1 Agroteknologi</b><small>Universitas Jenderal Soedirman</small><i>Skripsi: Kajian pertumbuhan bibit belimbing (Averrhoa carambola L.) pada pemberian beberapa dosis pupuk majemuk NPK dan pupuk daun</i></div></li>
+              </ol>
             </div>
-            <div class="block">
+            <div class="pf-panel">
               <h3>Jabatan dan peran</h3>
               <ul class="roles">
                 <li>Kepala UPA Pengembangan Pertanian Terpadu (PTT)<br><small>Politeknik Negeri Jember</small></li>
@@ -475,7 +541,8 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
               </ul>
             </div>
           </div>
-          <div class="block" style="margin-top:32px">
+
+          <div class="pf-interest">
             <h3>Bidang minat</h3>
             <div class="chips">
               <span class="chip">Kultur jaringan tanaman</span><span class="chip">Krisan &amp; tanaman hias</span><span class="chip">Anggrek Vanda</span>
@@ -484,21 +551,24 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
               <span class="chip">Smart farming, IoT &amp; AI</span><span class="chip">Energi surya untuk pertanian</span>
             </div>
           </div>
-          <div class="cols" style="margin-top:32px">
-            <div class="block">
+
+          <div class="pf-grid">
+            <div class="pf-panel">
               <h3>Organisasi profesi</h3>
-              <ul class="edu"><li><span class="y">2026</span><div><b>Persatuan Insinyur Indonesia (PII)</b><small>Pengurus Cabang Provinsi</small></div></li><li><span class="y">2025</span><div><b>Persatuan Insinyur Indonesia (PII)</b><small>Pengurus Cabang Jember</small></div></li><li><span class="y">2020</span><div><b>Perhimpunan Hortikultura Indonesia (PERHORTI)</b><small>Anggota</small></div></li><li><span class="y">2017</span><div><b>Perkumpulan Program Studi Agroteknologi/Agroekoteknologi se-Indonesia</b><small>Anggota</small></div></li></ul>
+              <ol class="stem "><li><i class="node" aria-hidden="true"></i><span class="y">2026</span><div><b>Persatuan Insinyur Indonesia (PII)</b><small>Pengurus Cabang Provinsi</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2025</span><div><b>Persatuan Insinyur Indonesia (PII)</b><small>Pengurus Cabang Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2020</span><div><b>Perhimpunan Hortikultura Indonesia (PERHORTI)</b><small>Anggota</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2017</span><div><b>Perkumpulan Program Studi Agroteknologi/Agroekoteknologi se-Indonesia</b><small>Anggota</small></div></li></ol>
             </div>
-            <div class="block">
+            <div class="pf-panel">
               <h3>Sertifikasi kompetensi</h3>
-              <ul class="edu"><li><span class="y">2024</span><div><b>Asesor Kompetensi</b><small>Badan Nasional Sertifikasi Profesi (BNSP) · berlaku 3 tahun</small></div></li><li><span class="y">2024</span><div><b>Pemasaran Digital (Digital Marketing)</b><small>BNSP melalui LSP Media Informatika · berlaku 3 tahun</small></div></li><li><span class="y">2023</span><div><b>Pendamping UMKM</b><small>BNSP melalui LSP Koperasi &amp; UMKM Nusantara</small></div></li></ul>
-              <h3 style="margin-top:26px">Kegiatan lain</h3>
-              <ul class="edu"><li><span class="y">2020</span><div><b>Penerima Program Sakura Science</b><small>Japan Science and Technology Agency (JST)</small></div></li><li><span class="y">2019</span><div><b>Moderator Seminar Nasional</b><small>Politeknik Negeri Jember</small></div></li></ul>
+              <ol class="stem "><li><i class="node" aria-hidden="true"></i><span class="y">2024</span><div><b>Asesor Kompetensi</b><small>Badan Nasional Sertifikasi Profesi (BNSP) · berlaku 3 tahun</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2024</span><div><b>Pemasaran Digital (Digital Marketing)</b><small>BNSP melalui LSP Media Informatika · berlaku 3 tahun</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2023</span><div><b>Pendamping UMKM</b><small>BNSP melalui LSP Koperasi &amp; UMKM Nusantara</small></div></li></ol>
+              <h3 class="pf-sub">Kegiatan lain</h3>
+              <ol class="stem "><li><i class="node" aria-hidden="true"></i><span class="y">2020</span><div><b>Penerima Program Sakura Science</b><small>Japan Science and Technology Agency (JST)</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2019</span><div><b>Moderator Seminar Nasional</b><small>Politeknik Negeri Jember</small></div></li></ol>
             </div>
           </div>
-          <div class="block" style="margin-top:32px">
-            <h3>Diklat dan pelatihan profesional</h3>
-            <ul class="edu"><li><span class="y">2026</span><div><b>Workshop Network Pharmacology</b><small>Pusat Studi Biofarmaka Tropika, IPB University</small></div></li><li><span class="y">2026</span><div><b>Bimbingan Teknis “Penerapan Pertanian Organik dan Agroekologi Terapan untuk Pertanian Berkelanjutan” (Semanis Tani Polije 2026)</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><span class="y">2024</span><div><b>Workshop Pengembangan Kurikulum dan Perangkat Ajar</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><span class="y">2023</span><div><b>Diklat &amp; Training LPK Pengelola Jurnal Ilmiah</b><small>LPK Pengelola Jurnal Ilmiah</small></div></li><li><span class="y">2023</span><div><b>Bimbingan Teknis Budidaya Jeruk dengan Sistem Bujangseta</b><small>BSIP Tanaman Jeruk dan Buah Subtropika, Kementerian Pertanian</small></div></li><li><span class="y">2023</span><div><b>FGD Peningkatan Produksi, Produktivitas dan Mutu Pusat Unggulan Jurusan Produksi Pertanian</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><span class="y">2023</span><div><b>Upgrading Asesor Kompetensi untuk Materi Uji Kompetensi (MUK) Versi 2023</b><small>LSP P1 Politeknik Negeri Jember</small></div></li><li><span class="y">2021</span><div><b>FGD Pengembangan Kurikulum Merdeka Belajar–Kampus Merdeka: Link and Match Perguruan Tinggi Vokasi dengan Industri</b><small>Politeknik Negeri Jember</small></div></li><li><span class="y">2021</span><div><b>Bimbingan Teknis Penyuluh Pertanian</b><small>Politeknik Negeri Jember</small></div></li><li><span class="y">2021</span><div><b>Bimbingan Teknis Microgreen</b><small>Politeknik Negeri Jember</small></div></li><li><span class="y">2021</span><div><b>Bimbingan Teknis Budidaya Tanaman Hias</b><small>Politeknik Negeri Jember</small></div></li></ul>
+
+          <div class="pf-panel pf-wide">
+            <div class="pf-head"><h3>Diklat dan pelatihan profesional</h3><span>11 kegiatan, 2021–2026</span></div>
+            <ol class="stem pf-dik" id="pfDik"><li><i class="node" aria-hidden="true"></i><span class="y">2026</span><div><b>Workshop Network Pharmacology</b><small>Pusat Studi Biofarmaka Tropika, IPB University</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2026</span><div><b>Bimbingan Teknis “Penerapan Pertanian Organik dan Agroekologi Terapan untuk Pertanian Berkelanjutan” (Semanis Tani Polije 2026)</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2024</span><div><b>Workshop Pengembangan Kurikulum dan Perangkat Ajar</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2023</span><div><b>Diklat &amp; Training LPK Pengelola Jurnal Ilmiah</b><small>LPK Pengelola Jurnal Ilmiah</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2023</span><div><b>Bimbingan Teknis Budidaya Jeruk dengan Sistem Bujangseta</b><small>BSIP Tanaman Jeruk dan Buah Subtropika, Kementerian Pertanian</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2023</span><div><b>FGD Peningkatan Produksi, Produktivitas dan Mutu Pusat Unggulan Jurusan Produksi Pertanian</b><small>Jurusan Produksi Pertanian, Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2023</span><div><b>Upgrading Asesor Kompetensi untuk Materi Uji Kompetensi (MUK) Versi 2023</b><small>LSP P1 Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2021</span><div><b>FGD Pengembangan Kurikulum Merdeka Belajar–Kampus Merdeka: Link and Match Perguruan Tinggi Vokasi dengan Industri</b><small>Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2021</span><div><b>Bimbingan Teknis Penyuluh Pertanian</b><small>Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2021</span><div><b>Bimbingan Teknis Microgreen</b><small>Politeknik Negeri Jember</small></div></li><li><i class="node" aria-hidden="true"></i><span class="y">2021</span><div><b>Bimbingan Teknis Budidaya Tanaman Hias</b><small>Politeknik Negeri Jember</small></div></li></ol>
+            <button type="button" class="pf-more" id="pfMore" aria-expanded="false" aria-controls="pfDik">Tampilkan semua 11 kegiatan</button>
           </div>
         </div>
       </div>
@@ -764,6 +834,9 @@ addEventListener('scroll', () => {
   let cur = -1; secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
   links.forEach((a,i) => a.classList.toggle('on', i===cur));
 }, {passive:true});
+
+/* profil: diklat expand */
+(() => { const l = document.getElementById('pfDik'), b = document.getElementById('pfMore'); if (!l || !b) return; const n = l.children.length; if (n <= 6) { b.remove(); return; } l.classList.add('clip'); b.addEventListener('click', () => { const open = l.classList.toggle('clip') === false; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Tampilkan lebih sedikit' : `Tampilkan semua ${n} kegiatan`; }); })();
 </script>
 
 </body>
