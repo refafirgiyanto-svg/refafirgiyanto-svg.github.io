@@ -38,14 +38,14 @@
   --pollen:#b57d12;     /* small tags only */
   /* section colours: one hue per section, used for its number, band tint, tags and index tile */
   --c-profil:#2f6b4f; --c-riset:#2e5ea8; --c-pub:#7d3f8f; --c-buku:#b0700f;
-  --c-hki:#c0492f; --c-abdi:#b8336a; --c-ajar:#0e8a7d; --c-award:#9a7400; --c-galeri:#4a6358;
+  --c-hki:#c0492f; --c-abdi:#b8336a; --c-ajar:#0e8a7d; --c-award:#9a7400; --c-galeri:#4a6358; --c-tefa:#3f7d1f;
   --display:"Young Serif", Georgia, "Times New Roman", serif;
   --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0f1a17;--sheet:#15241f;--ink:#e3ece6;--muted:#9db0a6;--rule:#2a3d36;--leaf:#7fc2a0;--orchid:#d3a3e2;--orchid-soft:#2c1f33;--pollen:#e2b04f;--c-profil:#7fc2a0;--c-riset:#8fb3f0;--c-pub:#d3a3e2;--c-buku:#e7b04f;--c-hki:#f08a6f;--c-abdi:#f08fb6;--c-ajar:#5fd1c2;--c-award:#e3c35a;--c-galeri:#a9c4b8;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0f1a17;--sheet:#15241f;--ink:#e3ece6;--muted:#9db0a6;--rule:#2a3d36;--leaf:#7fc2a0;--orchid:#d3a3e2;--orchid-soft:#2c1f33;--pollen:#e2b04f;--c-profil:#7fc2a0;--c-riset:#8fb3f0;--c-pub:#d3a3e2;--c-buku:#e7b04f;--c-hki:#f08a6f;--c-abdi:#f08fb6;--c-ajar:#5fd1c2;--c-award:#e3c35a;--c-galeri:#a9c4b8;color-scheme:dark}
+  --paper:#0f1a17;--sheet:#15241f;--ink:#e3ece6;--muted:#9db0a6;--rule:#2a3d36;--leaf:#7fc2a0;--orchid:#d3a3e2;--orchid-soft:#2c1f33;--pollen:#e2b04f;--c-profil:#7fc2a0;--c-riset:#8fb3f0;--c-pub:#d3a3e2;--c-buku:#e7b04f;--c-hki:#f08a6f;--c-abdi:#f08fb6;--c-ajar:#5fd1c2;--c-award:#e3c35a;--c-galeri:#a9c4b8;--c-tefa:#9fd17a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1a17;--sheet:#15241f;--ink:#e3ece6;--muted:#9db0a6;--rule:#2a3d36;--leaf:#7fc2a0;--orchid:#d3a3e2;--orchid-soft:#2c1f33;--pollen:#e2b04f;--c-profil:#7fc2a0;--c-riset:#8fb3f0;--c-pub:#d3a3e2;--c-buku:#e7b04f;--c-hki:#f08a6f;--c-abdi:#f08fb6;--c-ajar:#5fd1c2;--c-award:#e3c35a;--c-galeri:#a9c4b8;--c-tefa:#9fd17a;color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -332,6 +332,27 @@ nav.idx a.on{background:color-mix(in srgb,var(--dc) 14%,transparent)}
 .metric:nth-child(4) b{color:var(--c-buku)}.metric:nth-child(5) b{color:var(--c-hki)}.metric:nth-child(6) b{color:var(--c-ajar)}
 footer{background:var(--ink);color:color-mix(in srgb,var(--paper) 60%,transparent);font-size:.78rem;border-top:1px solid color-mix(in srgb,var(--paper) 15%,transparent)}
 footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+.tefa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tf{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--sc);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.tf-wide{grid-column:1/-1;flex-direction:row}
+.tf-wide .tf-pics{flex:0 0 46%}
+.tf-pics{display:flex;gap:2px;background:var(--rule)}
+.tf-pics button{all:unset;flex:1;cursor:zoom-in;overflow:hidden;background:var(--rule)}
+.tf-pics button:focus-visible{outline:2px solid var(--sc);outline-offset:-2px}
+.tf-pics img{width:100%;height:240px;object-fit:cover;object-position:50% 30%;display:block;transition:transform .5s ease}
+.tf-wide .tf-pics img{height:100%;min-height:340px}
+.tf-pics button:hover img{transform:scale(1.04)}
+.tf-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.tf .eyebrow{color:var(--sc)}
+.tf h3{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.25;margin:0}
+.tf p{margin:0;color:var(--muted);font-size:.92rem}
+.tf-row small,.tf-k small{display:block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sc);margin-bottom:2px}
+.tf-row ul{margin:0;padding-left:18px;font-size:.9rem}
+.tf-k{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-size:.88rem}
+.tf-plain{background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 9%,var(--sheet)),var(--sheet) 70%)}
+@media (max-width:860px){.tefa{grid-template-columns:1fr}.tf-wide{flex-direction:column}.tf-wide .tf-pics img{min-height:0;height:260px}}
+.tiles .tile:first-child,.tiles .tile:last-child{grid-column:span 2}
 </style>
 
 </head>
@@ -347,6 +368,7 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
       <a href="#hki" style="--dc:var(--c-hki)">HKI</a>
       <a href="#pengabdian" style="--dc:var(--c-abdi)">Pengabdian</a>
       <a href="#pengajaran" style="--dc:var(--c-ajar)">Pengajaran</a>
+      <a href="#tefa" style="--dc:var(--c-tefa)">TEFA</a>
       <a href="#galeri" style="--dc:var(--c-galeri)">Galeri</a>
       <a href="#penghargaan" style="--dc:var(--c-award)">Penghargaan</a>
       <a href="#kontak">Kontak</a>
@@ -554,9 +576,25 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
     </div>
   </section>
 
+  <section class="s sec" id="tefa" style="--sc:var(--c-tefa)">
+    <div class="wrap">
+      <div class="sh"><div class="num"><span>09</span><em>TEFA</em></div><div><h2>Teaching Factory UPA Pengembangan Pertanian Terpadu</h2><p>Sebagai Kepala UPA Pengembangan Pertanian Terpadu, saya mengelola delapan Teaching Factory yang ditetapkan melalui SK Direktur Polije 2026. TEFA menjadi tempat praktik mahasiswa sekaligus unit produksi dan layanan bagi masyarakat. Ketuk poster untuk memperbesar.</p><div class="facts"><span>8 TEFA</span><span>Pertanian · Peternakan · Pengolahan</span><span>Politeknik Negeri Jember</span></div></div></div>
+      <div class="tefa" id="tefaGrid">
+        <article class="tf tf-wide"><div class="tf-pics"><button type="button" data-src="img/tefa-kebun-inovasi.jpg" data-cap="Poster TEFA Kebun Inovasi"><img src="img/tefa-kebun-inovasi.jpg" alt="Poster TEFA Kebun Inovasi" loading="lazy"></button><button type="button" data-src="img/tefa-kebun-rembangan.jpg" data-cap="Poster Kebun Rembangan (dataran tinggi)"><img src="img/tefa-kebun-rembangan.jpg" alt="Poster Kebun Rembangan (dataran tinggi)" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">01 · Tanaman pangan, perkebunan, hortikultura & tanaman hias</span><h3>TEFA Kebun Inovasi</h3><p>Pusat edukasi, produksi, dan pengembangan tanaman di dua lokasi: Kebun Inovasi di kampus Polije dan Kebun Rembangan di dataran tinggi untuk tanaman hias dan bunga potong.</p><div class="tf-row"><small>Layanan</small><ul><li>Kunjungan edukasi</li><li>Perbanyakan dan budidaya tanaman</li><li>Pelatihan &amp; pendampingan budidaya tanaman pangan, perkebunan, hortikultura, tanaman hias, dan bunga potong</li></ul></div><div class="tf-row"><small>Produk</small><ul><li>Jagung manis, jeruk siam, nanas MD-2, tabulampot</li><li>Wisata petik buah</li><li>Bunga potong: krisan, pikok, mawar holland, philodendron</li><li>Tanaman hias: anggrek bulan, Dendrobium, begonia, aglonema</li></ul></div><div class="tf-k"><small>Hubungi</small>Ujang 0812 4944 360 · Sugianto 0813 3659 5911</div></div></article>
+        <article class="tf tf-wide"><div class="tf-pics"><button type="button" data-src="img/tefa-smart-green-house.jpg" data-cap="Bibit melon di dalam TEFA Smart Green House Polije"><img src="img/tefa-smart-green-house.jpg" alt="Bibit melon di dalam TEFA Smart Green House Polije" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">02 · Melon hidroponik premium</span><h3>TEFA Smart Green House</h3><p>Delapan kompartemen greenhouse untuk budidaya melon hidroponik dengan fertigasi tetes, menjadi tempat praktik mahasiswa dan produksi melon premium.</p><div class="tf-row"><small>Mitra industri</small><ul><li>PT East West Seed Indonesia</li><li>CV Karya Nusantara Melon Hidroponik Bali</li></ul></div></div></article>
+        <article class="tf"><div class="tf-pics"><button type="button" data-src="img/tefa-feedlot-sapi-perah.jpg" data-cap="Poster TEFA Feedlot dan Sapi Perah"><img src="img/tefa-feedlot-sapi-perah.jpg" alt="Poster TEFA Feedlot dan Sapi Perah" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">03 · Ternak ruminansia & susu SIP</span><h3>TEFA Feedlot dan Sapi Perah</h3><p>Penggemukan sapi dan pemeliharaan sapi perah, sekaligus sarana belajar budidaya ternak ruminansia.</p><div class="tf-row"><small>Layanan</small><ul><li>Kunjungan edukasi</li><li>Pelatihan &amp; pendampingan budidaya ternak ruminansia</li><li>Pemesanan Fresh Milk SIP dan susu pasteurisasi</li></ul></div><div class="tf-row"><small>Menyediakan</small><ul><li>Hewan kurban (sapi, domba, kambing)</li><li>Bibit sapi perah dan sapi POGASI</li><li>Pupuk organik</li></ul></div><div class="tf-k"><small>Hubungi</small>Aminullah 0857 4824 4340</div></div></article>
+        <article class="tf"><div class="tf-pics"><button type="button" data-src="img/tefa-pakan-ternak.jpg" data-cap="Banner TEFA Pakan Ternak"><img src="img/tefa-pakan-ternak.jpg" alt="Banner TEFA Pakan Ternak" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">04 · Pakan SIP untuk ruminansia & unggas</span><h3>TEFA Pakan Ternak</h3><p>Produksi pakan ternak berkualitas merek SIP untuk ruminansia, unggas, dan ayam petelur.</p><div class="tf-row"><small>Layanan</small><ul><li>Kunjungan edukasi pemrosesan pakan</li><li>Pelatihan &amp; pendampingan pemrosesan pakan</li><li>Pemesanan produk pakan</li></ul></div><div class="tf-row"><small>Jasa</small><ul><li>Milling / penggilingan</li><li>Mixing / pencampuran</li><li>Pelleting</li><li>Formulasi pakan</li></ul></div><div class="tf-k"><small>Hubungi</small>Mira 0852 7471 5626 · Pindo 0822 7289 9527 · Fafan 0895 3527 32048</div></div></article>
+        <article class="tf"><div class="tf-pics"><button type="button" data-src="img/tefa-jamur-edibel.jpg" data-cap="Poster TEFA Jamur Edibel"><img src="img/tefa-jamur-edibel.jpg" alt="Poster TEFA Jamur Edibel" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">05 · Jamur tiram segar dari kumbung</span><h3>TEFA Jamur Edibel</h3><p>Budidaya dan penjualan jamur tiram segar yang dipanen langsung dari kumbung; pengunjung juga bisa memetik sendiri.</p><div class="tf-row"><small>Layanan</small><ul><li>Penjualan jamur tiram segar</li><li>Petik sendiri di kumbung</li><li>Buka setiap hari, 08.00–15.00 WIB</li></ul></div><div class="tf-k"><small>Hubungi</small>Pak Kaidi (WhatsApp) +62 851-0245-5876</div></div></article>
+        <article class="tf"><div class="tf-pics"><button type="button" data-src="img/tefa-kopi.jpg" data-cap="Poster TEFA Pengolahan Produk Kopi, SIP Coffee"><img src="img/tefa-kopi.jpg" alt="Poster TEFA Pengolahan Produk Kopi, SIP Coffee" loading="lazy"></button></div><div class="tf-body"><span class="eyebrow">06 · SIP Coffee · Robusta Argopuro</span><h3>TEFA Pengolahan Produk Kopi</h3><p>Pengolahan kopi robusta Argopuro menjadi biji sangrai dan kopi bubuk premium bermerek SIP Coffee, bersertifikat Halal dan SNI 8964:2021.</p><div class="tf-row"><small>Produk</small><ul><li>Kopi robusta Argopuro proses natural/honey</li><li>Roast bean dan ground coffee</li><li>Kemasan 130, 150, dan 250 gram</li></ul></div><div class="tf-k"><small>Hubungi</small>+62 852-7771-4545</div></div></article>
+        <article class="tf tf-plain"><div class="tf-body"><span class="eyebrow">07 · Budidaya ternak unggas</span><h3>TEFA Unggas</h3><p>Budidaya ternak unggas sebagai sarana praktik mahasiswa dan unit produksi.</p></div></article>
+        <article class="tf tf-plain"><div class="tf-body"><span class="eyebrow">08 · Pemotongan unggas</span><h3>TEFA Rumah Potong Hewan Unggas (RPHU)</h3><p>Pemotongan unggas yang sedang menyiapkan sertifikasi halal dan Nomor Kontrol Veteriner (NKV).</p></div></article>
+      </div>
+    </div>
+  </section>
+
   <section class="s sec" id="galeri" style="--sc:var(--c-galeri)">
     <div class="wrap">
-      <div class="sh"><div class="num"><span>09</span><em>Galeri</em></div><div><h2>Kampus dan lahan praktik</h2><p>Lingkungan tempat saya mengajar dan meneliti di Politeknik Negeri Jember. Ketuk foto untuk memperbesar.</p><div class="facts"><span>Politeknik Negeri Jember</span></div></div></div>
+      <div class="sh"><div class="num"><span>10</span><em>Galeri</em></div><div><h2>Kampus dan lahan praktik</h2><p>Lingkungan tempat saya mengajar dan meneliti di Politeknik Negeri Jember. Ketuk foto untuk memperbesar.</p><div class="facts"><span>Politeknik Negeri Jember</span></div></div></div>
       <div class="gallery" id="gallery">
         <button type="button" class="g-big" data-src="img/lahan-kampus.jpg"><img src="img/lahan-kampus.jpg" alt="Foto udara lahan praktik, kebun, dan greenhouse di kampus Polije" loading="lazy"><span>Lahan praktik dan greenhouse kampus</span></button>
         <button type="button" class="g-wide" data-src="img/gedung-jpp.jpg"><img src="img/gedung-jpp.jpg" alt="Gedung Jurusan Produksi Pertanian" loading="lazy"><span>Gedung Jurusan Produksi Pertanian</span></button>
@@ -620,7 +658,8 @@ const tiles = [
   ['#pengabdian','abdi','06', D.srv.length, 'Pengabdian', 'Kelompok tani, UMKM, posyandu'],
   ['#pengajaran','ajar','07', 13, 'Mata kuliah', 'Hortikultura, benih, hidroponik'],
   ['#penghargaan','award','08', 8, 'Penghargaan', 'Kinerja unit, dosen terbaik, reviewer'],
-  ['#galeri','galeri','09', 4, 'Galeri foto', 'Kampus dan lahan praktik'],
+  ['#tefa','tefa','09', 8, 'TEFA', 'Teaching Factory UPA PTT'],
+  ['#galeri','galeri','10', 4, 'Galeri foto', 'Kampus dan lahan praktik'],
 ];
 $('#tiles').innerHTML = tiles.map(([h,c,k,n,l,d]) => `<a class="tile" href="${h}" style="--tc:var(--c-${c})"><span class="k">${k}</span><span class="n">${n}</span><span class="l">${l}</span><span class="d">${d}</span></a>`).join('');
 
@@ -689,7 +728,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   const lb = $('#lb'), img = $('#lbimg'), cap = $('#lbcap');
   let last = null;
   const close = () => { lb.hidden = true; if (last) last.focus(); };
-  $('#gallery').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; last = b; img.src = b.dataset.src; img.alt = b.querySelector('img').alt; cap.textContent = b.querySelector('span').textContent; lb.hidden = false; $('#lbx').focus(); });
+  ['#gallery','#tefaGrid'].forEach(sel => $(sel).addEventListener('click', e => { const b = e.target.closest('button[data-src]'); if (!b) return; last = b; img.src = b.dataset.src; img.alt = b.querySelector('img').alt; cap.textContent = b.dataset.cap || b.querySelector('span').textContent; lb.hidden = false; $('#lbx').focus(); }));
   $('#lbx').addEventListener('click', close);
   lb.addEventListener('click', e => { if (e.target === lb) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
