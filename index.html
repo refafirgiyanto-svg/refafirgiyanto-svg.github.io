@@ -257,7 +257,8 @@ td.y{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .gallery span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:.8rem;color:#f4f8f2;background:linear-gradient(transparent,rgba(10,26,20,.75))}
 .gallery .g-big{grid-column:span 2;grid-row:span 2}
 .gallery .g-wide{grid-column:span 2}
-@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.gallery .g-big{grid-row:span 1}}
+.gallery .g-tall{grid-row:span 2}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;grid-auto-flow:dense}.gallery .g-big{grid-row:span 1}}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,14,11,.92);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb figure{margin:0;max-width:min(1200px,100%);text-align:center}
 .lb img{max-height:80vh;max-width:100%;border-radius:4px}
@@ -687,12 +688,22 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 
   <section class="s sec" id="galeri" style="--sc:var(--c-galeri)">
     <div class="wrap">
-      <div class="sh"><div class="num"><span>10</span><em>Galeri</em></div><div><h2>Kampus dan lahan praktik</h2><p>Lingkungan tempat saya mengajar dan meneliti di Politeknik Negeri Jember. Ketuk foto untuk memperbesar.</p><div class="facts"><span>Politeknik Negeri Jember</span></div></div></div>
+      <div class="sh"><div class="num"><span>10</span><em>Galeri</em></div><div><h2>Kampus, lahan praktik, dan kegiatan</h2><p>Lingkungan tempat saya mengajar dan meneliti di Politeknik Negeri Jember, kegiatan mahasiswa di TEFA, serta pelatihan dan kerja sama. Ketuk foto untuk memperbesar.</p><div class="facts"><span>14 foto</span><span>Politeknik Negeri Jember</span></div></div></div>
       <div class="gallery" id="gallery">
         <button type="button" class="g-big" data-src="img/lahan-kampus.jpg"><img src="img/lahan-kampus.jpg" alt="Foto udara lahan praktik, kebun, dan greenhouse di kampus Polije" loading="lazy"><span>Lahan praktik dan greenhouse kampus</span></button>
         <button type="button" class="g-wide" data-src="img/gedung-jpp.jpg"><img src="img/gedung-jpp.jpg" alt="Gedung Jurusan Produksi Pertanian" loading="lazy"><span>Gedung Jurusan Produksi Pertanian</span></button>
         <button type="button" data-src="img/tugu-siang.jpg"><img src="img/tugu-siang.jpg" alt="Tugu Politeknik Negeri Jember di bundaran kampus" loading="lazy"><span>Tugu Polije</span></button>
         <button type="button" data-src="img/toga-jempol.jpg"><img src="img/toga-jempol.jpg" alt="Refa Firgiyanto mengenakan toga sambil mengacungkan jempol" loading="lazy" style="object-position:50% 15%"><span>Refa Firgiyanto</span></button>
+        <button type="button" class="g-big" data-src="img/g-rembangan-udara.jpg"><img src="img/g-rembangan-udara.jpg" alt="Foto udara greenhouse dan kebun di Kebun Rembangan" loading="lazy"><span>Foto udara Kebun Rembangan, dataran tinggi</span></button>
+        <button type="button" class="g-wide" data-src="img/g-anggrek.jpg"><img src="img/g-anggrek.jpg" alt="Mahasiswa menyemprot tanaman anggrek bulan di rak nursery" loading="lazy"><span>Perawatan anggrek di nursery tanaman hias</span></button>
+        <button type="button" class="g-wide" data-src="img/g-krisan-panen.jpg"><img src="img/g-krisan-panen.jpg" alt="Mahasiswi memanen krisan potong di greenhouse" loading="lazy" style="object-position:50% 35%"><span>Panen krisan potong di greenhouse dataran tinggi</span></button>
+        <button type="button" class="g-big" data-src="img/g-panen-jagung.jpg"><img src="img/g-panen-jagung.jpg" alt="Mahasiswa berfoto bersama hasil panen jagung manis" loading="lazy" style="object-position:50% 60%"><span>Panen jagung manis bersama mahasiswa</span></button>
+        <button type="button" class="g-wide" data-src="img/g-jeruk-udara.jpg"><img src="img/g-jeruk-udara.jpg" alt="Foto udara kebun jeruk TEFA Kebun Inovasi" loading="lazy"><span>Kebun jeruk TEFA Kebun Inovasi</span></button>
+        <button type="button" class="g-wide" data-src="img/g-tanam-krisan.jpg"><img src="img/g-tanam-krisan.jpg" alt="Mahasiswa menanam bibit krisan di bedengan greenhouse" loading="lazy"><span>Mahasiswa menanam bibit krisan</span></button>
+        <button type="button" class="g-tall" data-src="img/g-kumbung-jamur.jpg"><img src="img/g-kumbung-jamur.jpg" alt="Rak baglog jamur tiram di kumbung TEFA Jamur Edibel" loading="lazy"><span>Kumbung TEFA Jamur Edibel</span></button>
+        <button type="button" class="g-wide" data-src="img/g-forum.jpg"><img src="img/g-forum.jpg" alt="Foto bersama peserta sebuah forum di ruang pertemuan" loading="lazy" style="object-position:50% 60%"><span>Kegiatan bersama tim dan mitra</span></button>
+        <button type="button" class="g-tall" data-src="img/g-smk-go-global.jpg"><img src="img/g-smk-go-global.jpg" alt="Foto bersama penutupan Pelatihan SMK Go Global Bidang Barista Batch 2" loading="lazy" style="object-position:50% 55%"><span>Penutupan Pelatihan SMK Go Global Bidang Barista, November 2026</span></button>
+        <button type="button" class="g-wide" data-src="img/g-monev-titik-kumpul.jpg"><img src="img/g-monev-titik-kumpul.jpg" alt="Foto bersama tim saat monev luaran Hibah Titik Kumpul" loading="lazy"><span>Monev luaran Hibah Titik Kumpul</span></button>
       </div>
     </div>
   </section>
@@ -752,7 +763,7 @@ const tiles = [
   ['#pengajaran','ajar','07', 16, 'Mata kuliah', 'Hortikultura, benih, hidroponik'],
   ['#penghargaan','award','08', 8, 'Penghargaan', 'Kinerja unit, dosen terbaik, reviewer'],
   ['#tefa','tefa','09', 8, 'TEFA', 'Teaching Factory UPA PTT'],
-  ['#galeri','galeri','10', 4, 'Galeri foto', 'Kampus dan lahan praktik'],
+  ['#galeri','galeri','10', 14, 'Galeri foto', 'Kampus, TEFA, dan kegiatan'],
 ];
 $('#tiles').innerHTML = tiles.map(([h,c,k,n,l,d]) => `<a class="tile" href="${h}" style="--tc:var(--c-${c})"><span class="k">${k}</span><span class="n">${n}</span><span class="l">${l}</span><span class="d">${d}</span></a>`).join('');
 
