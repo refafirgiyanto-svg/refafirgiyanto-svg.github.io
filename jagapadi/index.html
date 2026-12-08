@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konsorsium Smart-Padi JagaPadi</title>
+<meta name="claude:search" content="Bergaya portal riset: navigasi putih mengambang, carousel foto sorotan, kisi ikon lingkaran, dan kolom kabar kegiatan. Website riset konsorsium PENS, ITS, dan Politeknik Negeri Jember tentang sistem Portable-AI-Drone JagaPadi untuk deteksi dan penyemprotan presisi penyakit padi. Berisi alur sistem, produk, peta sebaran data penyakit padi Jember yang bisa difilter, simulator algoritma dosis, peta jalan, luaran, tim, dan kerja sama. Bergaya peta NDVI lapangan dengan warna hijau sawah dan menampilkan logo lembaga, foto lapangan, foto gejala penyakit, galeri dokumentasi, bagian armada drone dengan citra udara, animasi saat digulir, notulen FGD, ringkasan SOP Inpari 32 HDB, tabel 926 data penyakit, dan detail analisis tanah tiap penyakit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lembaga riset terapan yang yakin, membumi, rapi seperti laporan lapangan.
+   IDEA: lembar rencana misi drone di atas peta NDVI sawah.
+   PICTURE: petak sawah sebagai sel NDVI merah-kuning-hijau, zona anomali, rute drone penyemprot.
+   COLOUR+TYPE: hijau padi tua dominan, kuning gabah pendukung, merah NDVI aksen; Archivo 800 + Archivo.
+   LAYOUT: pita penuh lebar, konten 1240px, peta & simulator sebagai karya utama tiap bagian. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7ef,#0b1710);--card:light-dark(#ffffff,#12251a);--ink:light-dark(#10241a,#e6efe4);--mut:light-dark(#4d6356,#9fb5a6);--line:light-dark(#d8e2d3,#24402f);--g:light-dark(#1d6b3a,#4fbf72);--gd:#0f3b24;--y:#efc23a;--r:#d8402a;--on:#f3f7ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}.w{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mut)}.small{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:96px;scroll-behavior:smooth}
+.grid{display:grid;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.num{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--g)}
+.tag{display:inline-block;font:600 13px/1 'Archivo Narrow',sans-serif;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
+.paddy{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='46'%3E%3Cg fill='none' stroke='%234fbf72' stroke-width='2.2' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M10 46Q12 22 3 6'/%3E%3Cpath d='M15 46Q17 20 26 5'/%3E%3Cpath d='M12 46Q13 26 12 12'/%3E%3Cpath d='M42 46Q44 24 35 12'/%3E%3Cpath d='M47 46Q49 22 58 10'/%3E%3Cpath d='M44 46Q45 28 44 16'/%3E%3C/g%3E%3Cg fill='%23efc23a' opacity='.7'%3E%3Cellipse cx='12' cy='11' rx='1.6' ry='3'/%3E%3Cellipse cx='44' cy='15' rx='1.6' ry='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom/64px 46px}.paddy.dk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='46'%3E%3Cg fill='none' stroke='%231d6b3a' stroke-width='2.2' stroke-linecap='round' opacity='.35'%3E%3Cpath d='M10 46Q12 22 3 6'/%3E%3Cpath d='M15 46Q17 20 26 5'/%3E%3Cpath d='M12 46Q13 26 12 12'/%3E%3Cpath d='M42 46Q44 24 35 12'/%3E%3Cpath d='M47 46Q49 22 58 10'/%3E%3Cpath d='M44 46Q45 28 44 16'/%3E%3C/g%3E%3Cg fill='%23efc23a' opacity='.7'%3E%3Cellipse cx='12' cy='11' rx='1.6' ry='3'/%3E%3Cellipse cx='44' cy='15' rx='1.6' ry='3'/%3E%3C/g%3E%3C/svg%3E")}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--g);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 6px 16px color-mix(in srgb,var(--g) 35%,transparent)}.ico img{width:28px;height:28px}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #10241a1f}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}.tb th,.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.tb th{font-weight:700;background:color-mix(in srgb,var(--g) 10%,transparent);white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;font:600 14px Archivo,sans-serif;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}.btn.ghost{background:transparent;color:var(--g)}.btn:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+/* Navigasi mengambang putih (acuan pola portal riset nasional) */
+.nav{position:fixed;top:14px;left:max(2.5vw,10px);right:max(2.5vw,10px);z-index:40;background:#fffffff2;color:#10241a;border-radius:16px;box-shadow:0 10px 30px #0b1d1433;backdrop-filter:blur(8px);transition:top .3s,box-shadow .3s}
+.nav.solid{top:8px;box-shadow:0 8px 24px #0b1d1440}
+.nav .w{display:flex;align-items:center;gap:14px;padding:8px 14px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#10241a;flex:none}
+.brand .bl{display:flex;align-items:center;gap:6px}.brand img{height:30px;width:auto;display:block}
+.brand b{font-weight:800;font-size:17px;line-height:1.05}.brand b span{color:#1d6b3a}.brand small{display:block;font-size:11px;color:#4d6356;font-weight:500}
+.menu{display:flex;align-items:center;gap:2px;margin-left:auto}
+.menu>a,.dd>button{font:500 15px Archivo,sans-serif;color:#10241a;text-decoration:none;background:none;border:0;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.menu>a:hover,.dd>button:hover,.menu>a:focus-visible,.dd>button:focus-visible{background:#eef4ea;outline:none}
+.menu>a.on{color:#c2410c;box-shadow:inset 0 -2px 0 #c2410c}
+.dd{position:relative}.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.ddm{position:absolute;top:100%;left:0;min-width:220px;background:#fff;border-radius:14px;box-shadow:0 18px 40px #0b1d1433;padding:8px;display:none}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{display:grid}
+.ddm a{padding:10px 12px;border-radius:10px;text-decoration:none;color:#10241a;font-size:15px;display:flex;gap:10px;align-items:center}.ddm a:hover,.ddm a:focus-visible{background:#eef4ea;outline:none}
+.ddm a i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--c)}.ddm a i img{width:16px;height:16px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid #d8e2d3;background:#fff;cursor:pointer;font-size:20px;color:#10241a}
+@media(max-width:1020px){.burger{display:block}.menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:16px;box-shadow:0 18px 40px #0b1d1433;padding:10px;flex-direction:column;align-items:stretch;max-height:75vh;overflow:auto}
+.nav.open .menu{display:flex}.ddm{position:static;display:grid;box-shadow:none;padding:0 0 0 12px}.dd>button::after{display:none}.dd>button{font-weight:700;color:#4d6356;font-size:13px;min-height:32px}}
+@media(max-width:520px){.brand .bl img{height:24px}.brand small{display:none}.nav .w{gap:8px;padding:8px 10px}}
+</style>
+<nav class="nav" id="nav" aria-label="Navigasi utama"><div class="w">
+<a class="brand" href="#top"><span class="bl"><img src="logo/pens.png" alt="PENS"><img src="logo/its.png" alt="ITS"><img src="logo/polije.png" alt="Polije"></span><span><b>Jaga<span>Padi</span></b><small>Konsorsium Smart-Padi · RIKUB</small></span></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">☰</button>
+<div class="menu" id="menu">
+<a href="#top" class="on">Beranda</a>
+<div class="dd"><button aria-haspopup="true">Riset</button><div class="ddm"><a href="#tentang"><i style="--c:#2f7fb0"><img src="ic/search.png" alt=""></i>Tentang riset</a><a href="#sistem"><i style="--c:#7b5cc7"><img src="ic/chip.png" alt=""></i>Arsitektur sistem</a><a href="#produk"><i style="--c:#e8762c"><img src="ic/tablet.png" alt=""></i>Produk JagaPadi</a><a href="#drone"><i style="--c:#d8402a"><img src="ic/drone.png" alt=""></i>Armada drone</a><a href="#peta-jalan"><i style="--c:#16a39a"><img src="ic/route.png" alt=""></i>Peta jalan</a></div></div>
+<div class="dd"><button aria-haspopup="true">Data &amp; Model</button><div class="ddm"><a href="#data"><i style="--c:#1d6b3a"><img src="ic/map.png" alt=""></i>Data lapangan Jember</a><a href="#penyakit"><i style="--c:#d9487a"><img src="ic/leaf.png" alt=""></i>Penyakit sasaran</a><a href="#algoritma"><i style="--c:#e0a91f"><img src="ic/route.png" alt=""></i>Algoritma dosis</a></div></div>
+<div class="dd"><button aria-haspopup="true">Luaran</button><div class="ddm"><a href="#luaran"><i style="--c:#e0a91f"><img src="ic/shield.png" alt=""></i>Paten, publikasi, buku</a><a href="#fgd"><i style="--c:#d9487a"><img src="ic/people.png" alt=""></i>Focus Group Discussion</a><a href="#sop"><i style="--c:#2f8a43"><img src="ic/leaf.png" alt=""></i>SOP Inpari 32 HDB</a></div></div>
+<a href="#galeri">Dokumentasi</a><a href="#tim">Tim</a><a href="#kerja-sama">Kerja Sama</a>
+</div></div></nav>
+
+<style>
+/* Hero carousel foto penuh */
+.hero2{position:relative;height:min(88vh,760px);min-height:560px;overflow:hidden;background:#0b1d14;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;visibility:hidden}
+.slide.act{opacity:1;visibility:visible}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+html.anim .slide.act>img{animation:kb2 9s ease-out both}@keyframes kb2{from{transform:scale(1.12)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06140ce6 0%,#06140c99 42%,#06140c1a 75%),linear-gradient(0deg,#06140cb3 0%,transparent 40%)}
+.sc{position:absolute;z-index:2;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(110px,16vh,150px);max-width:720px}
+.pill{display:inline-block;font:700 13px Archivo,sans-serif;padding:7px 13px;border-radius:99px;background:var(--pc,#e8762c);color:#fff;margin-bottom:14px}
+.sc h1,.sc .st{font-weight:800;font-size:clamp(32px,4.4vw,54px);line-height:1.06;margin:0 0 14px;text-wrap:balance;color:#fff}
+.sc p{font-size:clamp(16px,1.4vw,18px);color:#e4ede6;max-width:60ch}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:#10241a;font-weight:700;text-decoration:none;transition:transform .2s}.go:hover{transform:translateX(4px)}
+html.anim .slide.act .sc>*{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}html.anim .slide.act .sc>*:nth-child(2){animation-delay:.12s}html.anim .slide.act .sc>*:nth-child(3){animation-delay:.24s}html.anim .slide.act .sc>*:nth-child(4){animation-delay:.36s}
+.arr{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #ffffff60;background:#06140c55;color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(4px)}
+.arr:hover,.arr:focus-visible{background:#fff;color:#10241a;outline:none}.arr.p{left:14px}.arr.n{right:14px}
+.dots{position:absolute;z-index:3;left:max(5vw,20px);bottom:clamp(70px,10vh,96px);display:flex;gap:8px}
+.dots button{width:30px;height:6px;border-radius:3px;border:0;background:#ffffff60;cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button[aria-current=true]{width:54px;background:#ffffff40}.dots button[aria-current=true]::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;animation:prog2 6.5s linear forwards}
+@keyframes prog2{from{transform:scaleX(0)}}
+.hero2 #ndvi{position:absolute;z-index:2;right:max(5vw,20px);bottom:clamp(110px,16vh,150px);width:min(300px,26vw);aspect-ratio:1.15;min-height:0;border-radius:14px;overflow:hidden;background:#173d26;border:3px solid #fff;box-shadow:0 16px 40px #0009}
+.hero2 .legend{position:absolute;z-index:2;right:max(5vw,20px);bottom:clamp(82px,12.5vh,118px);width:min(300px,26vw);color:#fff;font-size:12px;display:flex;align-items:center;gap:8px}
+.hero2 .legend i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#d8402a,#efc23a,#8cc152,#1e7a3c)}
+@media(max-width:860px){.hero2 #ndvi,.hero2 .legend{display:none}.arr{display:none}.sc{bottom:120px}.dots{bottom:80px}}
+/* pita statistik di bawah hero */
+.kband{position:relative;z-index:4;margin:-56px max(5vw,16px) 0;background:linear-gradient(100deg,#c2410c 0%,#d8402a 30%,#7b5cc7 70%,#2f7fb0 100%);border-radius:18px;color:#fff;box-shadow:0 18px 40px #0b1d1433}
+.kband .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px;margin:0 auto}
+.kband .in div{padding:20px 22px;border-right:1px solid #ffffff33}.kband .in div:last-child{border:0}
+.kband b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.1}.kband span{font-size:13px;color:#ffffffd9}
+@media(max-width:760px){.kband .in{grid-template-columns:1fr 1fr}.kband .in div:nth-child(2){border-right:0}.kband .in div:nth-child(-n+2){border-bottom:1px solid #ffffff33}}
+</style>
+<header class="hero2" id="top" aria-roledescription="carousel" aria-label="Sorotan konsorsium">
+<div class="slide act" aria-roledescription="slide" aria-label="1 dari 5"><img src="img/hs-lahan.jpg" alt="Lahan uji padi RIKUB dengan papan kegiatan" fetchpriority="high"><div class="sc"><span class="pill" style="--pc:#e8762c">Riset Konsorsium Unggulan Berdampak</span><h1>Dari peta NDVI ke semprotan yang tepat sasaran</h1><p>PENS, ITS, dan Politeknik Negeri Jember bersama TIMCorp membangun JagaPadi: drone pemetaan, perangkat diagnosis portabel berbasis AI, chatbot LLM, dan drone penyemprot dalam satu ekosistem.</p><a class="go" href="#tentang">Selengkapnya →</a></div></div>
+<div class="slide" aria-roledescription="slide" aria-label="2 dari 5"><img src="img/hs-drone.jpg" alt="Tim konsorsium bersama drone penyemprot di lahan" loading="lazy"><div class="sc"><span class="pill" style="--pc:#d8402a">Uji lapangan</span><p class="st">Drone sprayer JagaPadi 17× lebih cepat dari manual</p><p>Penyemprotan presisi berbasis NDVI memangkas area semprot hingga 45% dengan kapasitas 4,15 ha per hari.</p><a class="go" href="#drone">Lihat armada drone →</a></div></div>
+<div class="slide" aria-roledescription="slide" aria-label="3 dari 5"><img src="img/hs-papan.jpg" alt="Papan kegiatan RIKUB di lahan sawah saat senja" loading="lazy"><div class="sc"><span class="pill" style="--pc:#e0a91f">Kekayaan intelektual</span><p class="st">Paten IDS000015678 resmi diberikan</p><p>“Alat Kendali Cerdas untuk Sistem Pertanian Presisi” mendapat Paten Sederhana pada 30 Oktober 2026, dengan 11 inventor lintas PENS, ITS, dan Polije.</p><a class="go" href="#luaran">Lihat luaran →</a></div></div>
+<div class="slide" aria-roledescription="slide" aria-label="4 dari 5"><img src="img/hs-fgd.jpg" alt="Diskusi kelompok terpumpun bersama POPT dan mitra" loading="lazy"><div class="sc"><span class="pill" style="--pc:#d9487a">Focus Group Discussion</span><p class="st">Suara POPT dan Lab. HPT membentuk sistem rekomendasi</p><p>Delapan masukan lapangan, dari dosis sesuai label hingga opsi pengendalian hayati, ditindaklanjuti dalam desain sistem.</p><a class="go" href="#fgd">Baca hasil FGD →</a></div></div>
+<div class="slide" aria-roledescription="slide" aria-label="5 dari 5"><img src="img/hs-lapangan.jpg" alt="Tim konsorsium dan petani dengan spanduk pengujian produk" loading="lazy"><div class="sc"><span class="pill" style="--pc:#16a39a">Data lapangan 2026</span><p class="st">926 data penyakit padi dari 31 kecamatan Jember</p><p>Dataset intensitas penyakit menjadi dasar wilayah prioritas dan sistem pendukung keputusan.</p><a class="go" href="#data">Jelajahi data →</a></div></div>
+<div class="fig" id="ndvi"><svg id="ndviSvg" role="img" aria-label="Ilustrasi peta NDVI petak sawah dengan zona anomali dan rute drone penyemprot"></svg></div><div class="legend">NDVI rendah<i></i>NDVI tinggi</div>
+<button class="arr p" id="hP" aria-label="Sorotan sebelumnya">‹</button><button class="arr n" id="hN" aria-label="Sorotan berikutnya">›</button>
+<div class="dots" id="hD"></div>
+</header>
+<div class="kband"><div class="in"><div><b>2025–2026</b><span>masa riset 2 tahun</span></div><div><b>TKT 5→6</b><span>target kesiapan teknologi</span></div><div><b>Rp2,55 M</b><span>nilai skema RIKUB</span></div><div><b>3 + 1</b><span>perguruan tinggi + mitra industri</span></div></div></div>
+
+<style>
+/* Jelajahi: kisi ikon lingkaran */
+#jelajah{padding-top:clamp(48px,6vw,80px);background:radial-gradient(circle at 1px 1px,light-dark(#1d6b3a14,#ffffff10) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+.ctitle{text-align:center;font-size:clamp(22px,2.4vw,28px);margin:0 0 6px}.cbar{width:46px;height:4px;border-radius:2px;margin:0 auto 30px;background:linear-gradient(90deg,#e8762c,#d8402a)}
+.circ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px;max-width:1100px;margin:0 auto}
+.circ a{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;text-align:center;font-size:15px;font-weight:600}
+.circ i{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 12px 26px color-mix(in srgb,var(--c) 40%,transparent),inset 0 -6px 12px #0002;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.circ i img{width:44px;height:44px}.circ a:hover i,.circ a:focus-visible i{transform:translateY(-6px) scale(1.06)}.circ a:focus-visible{outline:none}.circ a:focus-visible span{text-decoration:underline}
+.circ span small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.circ{grid-template-columns:repeat(3,minmax(0,1fr))}.circ i{width:78px;height:78px}.circ i img{width:36px;height:36px}}
+@media(max-width:420px){.circ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="jelajah"><div class="w">
+<h2 class="ctitle">Jelajahi konsorsium</h2><div class="cbar"></div>
+<div class="circ">
+<a href="#sistem"><i style="--c:#7b5cc7"><img src="ic/chip.png" alt=""></i><span>Sistem<small>4 tahap kerja</small></span></a>
+<a href="#drone"><i style="--c:#d8402a"><img src="ic/drone.png" alt=""></i><span>Drone<small>pemetaan & penyemprot</small></span></a>
+<a href="#data"><i style="--c:#1d6b3a"><img src="ic/map.png" alt=""></i><span>Data lapangan<small>926 data, 31 kecamatan</small></span></a>
+<a href="#penyakit"><i style="--c:#d9487a"><img src="ic/leaf.png" alt=""></i><span>Penyakit<small>7 penyakit sasaran</small></span></a>
+<a href="#algoritma"><i style="--c:#e0a91f"><img src="ic/route.png" alt=""></i><span>Algoritma dosis<small>simulator</small></span></a>
+<a href="#fgd"><i style="--c:#e8762c"><img src="ic/people.png" alt=""></i><span>FGD<small>18 Juli 2026</small></span></a>
+<a href="#sop"><i style="--c:#2f8a43"><img src="ic/tablet.png" alt=""></i><span>SOP<small>Inpari 32 HDB</small></span></a>
+<a href="#luaran"><i style="--c:#2f7fb0"><img src="ic/shield.png" alt=""></i><span>Luaran<small>paten, jurnal, buku</small></span></a>
+<a href="#galeri"><i style="--c:#16a39a"><img src="ic/camera.png" alt=""></i><span>Dokumentasi<small>galeri kegiatan</small></span></a>
+<a href="#tim"><i style="--c:#123e5c"><img src="ic/search.png" alt=""></i><span>Tim<small>PENS · ITS · Polije</small></span></a>
+</div></div></section>
+
+<style>
+/* Kabar: agenda, sorotan, pengumuman */
+#kabar{background:var(--bg)}
+.kb3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:26px}
+.kh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.kh h3{margin:0;display:flex;align-items:center;gap:8px;font-size:19px}.kh a{font-size:14px;color:var(--mut);text-decoration:none}.kh a:hover{color:var(--g)}
+.kbar{width:40px;height:3px;border-radius:2px;background:var(--c);margin:8px 0 16px}
+.feat{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;color:#fff;margin-bottom:14px}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.feat:hover img{transform:scale(1.05)}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c 0%,transparent 60%)}
+.feat div{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;border-left:4px solid var(--c);padding-left:12px}.feat b{display:block;font-size:19px;line-height:1.25}.feat span{font-size:13px;color:#ffffffd0}
+.ag{display:flex;gap:14px;align-items:center;padding:10px 0;text-decoration:none}
+.dt{flex:none;width:52px;border-radius:10px;overflow:hidden;text-align:center;box-shadow:0 4px 12px #0001;background:var(--card);border:1px solid var(--line)}
+.dt b{display:block;background:var(--c);color:#fff;font-size:12px;padding:4px 0}.dt span{display:block;font-weight:800;font-size:18px;padding:4px 0}
+.ag p{margin:0;font-weight:600;font-size:15px;line-height:1.3}.ag small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:3px}
+.ann{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;text-decoration:none;transition:transform .25s,box-shadow .25s}.ann:hover{transform:translateX(4px);box-shadow:0 10px 24px #10241a1a}
+.ann p{margin:0;font-weight:700;font-size:15px;line-height:1.3}.ann small{color:var(--mut);font-size:13px}
+@media(max-width:960px){.kb3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kabar"><div class="w">
+<h2 class="ctitle">Kabar konsorsium</h2><div class="cbar" style="background:linear-gradient(90deg,#2f7fb0,#7b5cc7)"></div>
+<div class="kb3">
+<div style="--c:#d8402a"><div class="kh"><h3>Kegiatan</h3><a href="#galeri">Semua ›</a></div><div class="kbar"></div>
+<a class="feat" href="#fgd"><img src="img/fgd.jpg" alt="Suasana FGD" loading="lazy"><div><b>FGD bersama POPT Tanggul dan Lab. HPT Jember</b><span>Kegiatan tahun kedua</span></div></a>
+<a class="ag" href="#fgd"><span class="dt"><b>JUL</b><span>18</span></span><p>Focus Group Discussion teknologi identifikasi HPT<small>2026 · Ruang Rapat Jurusan TI Polije</small></p></a>
+<a class="ag" href="#data"><span class="dt"><b>JAN–MEI</b><span>26</span></span><p>Pengumpulan 926 data intensitas penyakit padi<small>2026 · 31 kecamatan, 175 desa</small></p></a>
+<a class="ag" href="#penyakit"><span class="dt"><b>OKT</b><span>25</span></span><p>Pengukuran sensor tanah di 9 lahan padi Jember<small>Oktober–November 2025</small></p></a></div>
+<div style="--c:#2f7fb0"><div class="kh"><h3>Luaran terbaru</h3><a href="#luaran">Semua ›</a></div><div class="kbar"></div>
+<a class="feat" href="#luaran"><img src="img/hs-papan.jpg" alt="Papan kegiatan RIKUB di lahan" loading="lazy"><div><b>Paten Sederhana IDS000015678 diberikan</b><span>30 Oktober 2026</span></div></a>
+<a class="ag" href="#luaran"><span class="dt"><b>DES</b><span>26</span></span><p>Dua artikel terbit di International Journal of Intelligent Engineering &amp; Systems<small>Vol. 19 No. 12</small></p></a>
+<a class="ag" href="#luaran"><span class="dt"><b>SEP</b><span>9</span></span><p>Buku Algoritma Penentuan Dosis Pestisida pada Tanaman Padi terbit<small>PT Bukuloka Literasi Bangsa</small></p></a>
+<a class="ag" href="#luaran"><span class="dt"><b>MEI</b><span>1</span></span><p>Artikel deteksi penyakit daun padi diterima JUTIF (SINTA 2)<small>Terbit Vol. 7 No. 6, Desember 2026</small></p></a></div>
+<div style="--c:#e0a91f"><div class="kh"><h3>Sorotan</h3><a href="#tentang">Semua ›</a></div><div class="kbar"></div>
+<a class="ann" href="#produk"><p>Smart GIS memangkas area semprot 45%</p><small>0,82 ha menjadi 0,45 ha · uji lapangan 2025</small></a>
+<a class="ann" href="#produk"><p>Diagnosis AI di perangkat portabel: akurasi 88%</p><small>2–5 detik per diagnosis</small></a>
+<a class="ann" href="#sop"><p>SOP Inpari 32 HDB berbasis PM-AAS sedang diuji di lahan Polije</p><small>Target ≥ 7,5 t/ha GKG</small></a>
+<a class="ann" href="#luaran"><p>Tiga hak cipta perangkat lunak diberikan</p><small>YOLO-Jetson, GIS PyQt6-Leaflet, LLM Light+</small></a>
+<a class="ann" href="#kerja-sama"><p>Nota Kesepahaman tiga pihak PENS–ITS–Polije</p><small>Dalam proses penandatanganan · 5 tahun</small></a></div>
+</div></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.inov .card h3{margin-bottom:.35em}.inov .card p{font-size:15px;color:var(--mut);margin:0}
+@media(max-width:860px){.two,.inov{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tentang"><div class="w">
+<div class="two">
+<div><span class="tag">Tentang riset</span><h2 style="margin-top:12px">Deteksi HPT padi masih reaktif. Kami ingin menutup celah dari deteksi ke tindakan.</h2>
+<p>Banyak sistem deteksi baru bekerja setelah gejala menyebar, hanya membaca citra, bergantung pada internet, dan berhenti pada klasifikasi tanpa tindakan. Konsorsium ini membangun sistem modular portabel berbasis AI dan drone sprayer otomatis yang terintegrasi dari deteksi hingga penyemprotan, dan tetap berfungsi di desa dengan konektivitas terbatas melalui <em>edge computing</em>.</p>
+<p class="small">Sumber: Proposal Konsorsium RIKUB 2025, Kemdiktisaintek.</p></div>
+<div class="grid stats">
+<div class="card"><div class="num">±17%</div><p class="small" style="margin:8px 0 0">potensi hasil panen padi hilang setiap tahun akibat HPT (data BPS yang dikutip proposal)</p></div>
+<div class="card"><div class="num">&gt;65%</div><p class="small" style="margin:8px 0 0">kasus serangan HPT baru terdeteksi setelah gejala menyebar luas</p></div>
+<div class="card"><div class="num">40</div><p class="small" style="margin:8px 0 0">petak sawah sasaran validasi lapangan tahun kedua</p></div>
+<div class="card"><div class="num">TKT 7–9</div><p class="small" style="margin:8px 0 0">arah hilirisasi pascaproyek 2027–2030 bersama mitra industri</p></div>
+</div></div>
+<div class="inov">
+<div class="card"><div class="ico"><img src="ic/search.png" alt=""></div><h3>Deteksi dini proaktif</h3><p>Sensor tanah (pH, kelembapan, EC, NPK) digabung dengan citra tanaman untuk menangkap stres sebelum gejala visual nyata.</p></div>
+<div class="card"><div class="ico"><img src="ic/camera.png" alt=""></div><h3>Fusi multimodal</h3><p>Diagnosis memakai citra resolusi tinggi dan data lingkungan sekaligus, bukan citra tunggal.</p></div>
+<div class="card"><div class="ico"><img src="ic/drone.png" alt=""></div><h3>Loop tertutup deteksi–aksi</h3><p>Hasil diagnosis AI langsung menjadi misi drone penyemprot dengan dosis dan rute yang dihitung otomatis.</p></div>
+<div class="card"><div class="ico"><img src="ic/chip.png" alt=""></div><h3>Edge computing</h3><p>Inferensi lokal di perangkat portabel (Jetson Nano) sehingga tetap bekerja tanpa koneksi internet.</p></div>
+<div class="card"><div class="ico"><img src="ic/people.png" alt=""></div><h3>Ramah petani</h3><p>Chatbot berbasis LLM via jaringan LoRa dan peta web interaktif menjelaskan diagnosis dalam bahasa yang mudah.</p></div>
+<div class="card"><div class="ico"><img src="ic/shield.png" alt=""></div><h3>Keamanan data</h3><p>Enkripsi AES dan otentikasi akses untuk melindungi data pertanian dari hulu ke hilir.</p></div>
+</div>
+</div></section>
+
+<style>
+#sistem{background:var(--card);border-block:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+.step{position:relative;padding:22px 22px 22px 0;border-top:6px solid var(--c)}
+.step:not(:last-child)::after{content:"";position:absolute;top:-14px;right:10px;border:8px solid transparent;border-left-color:var(--c)}
+.step b{display:block;font-size:13px;color:var(--c);font-family:'Archivo Narrow',sans-serif}
+.step h3{margin:.3em 0}.step p{font-size:15px;color:var(--mut)}
+.figs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:30px}.figs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.figs img{display:block;width:100%;height:auto}.figs figcaption{font-size:13px;color:#4d6356;padding:10px 14px;border-top:1px solid #d8e2d3}
+@media(max-width:860px){.figs{grid-template-columns:1fr}}
+.hw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hw span{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg)}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr;gap:10px}}@media(max-width:520px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sistem"><div class="w">
+<span class="tag">Arsitektur sistem</span><h2 style="margin-top:12px">Empat tahap, satu alat kendali di tangan pengguna</h2>
+<p class="lede">Drone dipakai untuk pemetaan area luas dan penyemprotan, sedangkan diagnosis dilakukan langsung di titik anomali. Hasil diagnosis tidak bergantung pada mutu citra udara maupun masa terbang drone.</p>
+<div class="flow">
+<div class="step" style="--c:#d8402a"><div class="ico" style="background:#d8402a;margin-top:6px"><img src="ic/map.png" alt=""></div><b>Tahap 1</b><h3>Pemetaan makro</h3><p>Drone multispektral menghasilkan peta kesehatan vegetasi NDVI dan menandai area stres tanaman.</p></div>
+<div class="step" style="--c:#e07f2c"><div class="ico" style="background:#e07f2c;margin-top:6px"><img src="ic/tablet.png" alt=""></div><b>Tahap 2</b><h3>Diagnosis lokal</h3><p>Perangkat portabel menggabungkan citra kamera dan sensor tanah 7-in-1, lalu AI multimodal memberi diagnosis beserta tingkat keyakinan.</p></div>
+<div class="step" style="--c:#b9a21c"><div class="ico" style="background:#b9a21c;margin-top:6px"><img src="ic/route.png" alt=""></div><b>Tahap 3</b><h3>Perencanaan misi</h3><p>Dosis pengendali dan rute drone yang optimal dihitung otomatis; chatbot LLM memberi penjelasan dan rekomendasi.</p></div>
+<div class="step" style="--c:#1d6b3a"><div class="ico" style="background:#1d6b3a;margin-top:6px"><img src="ic/drone.png" alt=""></div><b>Tahap 4</b><h3>Eksekusi presisi</h3><p>Perintah dikirim ke drone penyemprot; status dan telemetri dipantau real-time dan kembali ke peta GIS.</p></div>
+</div>
+<div class="figs"><figure><img src="img/blok-diagram.jpg" alt="Blok diagram integrasi sistem JagaPadi" loading="lazy"><figcaption>Blok diagram integrasi sistem: pemetaan makro, diagnosis lokal, perencanaan misi, eksekusi presisi.</figcaption></figure><figure><img src="img/blok-perangkat.jpg" alt="Diagram blok perangkat keras alat kendali cerdas" loading="lazy"><figcaption>Arsitektur perangkat keras alat kendali cerdas (Gambar 1a, sertifikat paten).</figcaption></figure></div>
+<h3 style="margin-top:28px">Komponen alat kendali cerdas (Paten IDS000015678)</h3>
+<div class="hw"><span>Jetson Nano (inferensi AI)</span><span>Kamera IMX519</span><span>Sensor tanah 7-in-1</span><span>RS485 + ESP32</span><span>GPS</span><span>LoRa 915 MHz ke server edge</span><span>LCD layar sentuh 7"</span><span>Baterai Li-ion 18650</span><span>Wadah portabel berventilasi aktif</span></div>
+</div></section>
+
+<style>
+.prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prod{display:flex;flex-direction:column;padding:0;overflow:hidden}.prod>:not(.pimg){margin-inline:22px}.prod h3{margin-top:18px}.prod>.small{margin-bottom:22px}.pimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}.pimg.ct{object-fit:contain;padding:8px}.prod .num{margin-top:auto;padding-top:18px}.prod p{font-size:15px;color:var(--mut)}
+.cmp{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar i{display:block;height:26px;border-radius:6px;background:var(--c)}.bar b{text-align:right;white-space:nowrap}
+@media(max-width:860px){.prods,.cmp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="produk"><div class="w">
+<span class="tag">Produk JagaPadi · hasil 2025</span><h2 style="margin-top:12px">Tiga produk yang saling terhubung</h2>
+<div class="grid prods">
+<div class="card prod"><img class="pimg ct" src="img/alat-portabel.jpg" alt="Perangkat portabel JagaPadi dengan sensor tanah 7-in-1" loading="lazy"><h3>JagaPadi Modular</h3><p>Deteksi dini cerdas: computer vision + sensor tanah 7-in-1 + konsultasi chatbot.</p><div class="num">88%</div><span class="small">akurasi diagnosis, 2–5 detik per diagnosis</span></div>
+<div class="card prod"><img class="pimg" src="img/smart-gis.jpg" alt="Tampilan JagaPadi Smart GIS dengan peta NDVI" loading="lazy"><h3>JagaPadi Smart GIS</h3><p>Pemetaan kesehatan makro, pola spasial kerusakan, dan peta distribusi masalah.</p><div class="num">6 ha</div><span class="small">dipetakan dalam ±15 menit</span></div>
+<div class="card prod"><img class="pimg" src="img/tim-drone.jpg" alt="Tim konsorsium bersama drone penyemprot di lahan" loading="lazy"><h3>JagaPadi Sprayer</h3><p>Aplikasi presisi otonom berbasis NDVI dengan kontrol dosis.</p><div class="num">17×</div><span class="small">lebih cepat dari manual, 4,15 ha/hari</span></div>
+</div>
+<div class="cmp card">
+<div><h3>Bukti lapangan: area semprot turun 45%</h3><p class="small" style="margin:0">Penyemprotan hanya dilakukan pada zona bermasalah hasil analisis NDVI Smart GIS.</p></div>
+<div><div class="bar" style="--c:#9aa79e"><span>Tanpa JagaPadi</span><i style="width:100%"></i><b>0,82 ha</b></div>
+<div class="bar" style="--c:var(--g)"><span>Dengan JagaPadi</span><i style="width:54.9%"></i><b>0,45 ha</b></div></div>
+</div>
+</div></section>
+
+<style>
+#drone{background:radial-gradient(1200px 500px at 85% 0%,#1d6b3a 0%,transparent 60%),#0a2216;color:var(--on);position:relative;overflow:hidden}
+#drone .tag{background:#ffffff1f;color:var(--y)}#drone .lede{color:#c9dccd}
+#drone .wm{position:absolute;right:-40px;top:30px;width:min(380px,40vw);opacity:.06;pointer-events:none}
+.dtop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+.dfig{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px #0006}.dfig img{display:block;width:100%;height:auto}.dfig figcaption{color:#4d6356;font-size:13px;padding:10px 14px}
+.dcards{display:grid;gap:16px}.dcard{background:#ffffff0d;border:1px solid #ffffff26;border-radius:16px;padding:20px}
+.dcard h3{display:flex;align-items:center;gap:12px;margin:0 0 10px}.dcard h3 .ico{margin:0;width:42px;height:42px;flex:none}.dcard h3 .ico img{width:24px;height:24px}
+.dcard ul{margin:0;padding-left:18px;font-size:15px;color:#d6e4d8}.dcard li{margin:4px 0}
+.dpar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#ffffff26;border-radius:14px;overflow:hidden;margin-top:24px}
+.dpar div{background:#0a2216;padding:16px}.dpar b{display:block;font-size:clamp(22px,2.4vw,30px);color:var(--y);line-height:1.1;white-space:nowrap}.dpar span{font-size:13px;color:#b9cfbf}
+.dphotos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.dphotos figure{margin:0;position:relative;border-radius:16px;overflow:hidden}.dphotos img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
+.dphotos figcaption,.aer figcaption{position:absolute;left:12px;bottom:12px;background:#0a2216d9;font-size:13px;padding:6px 10px;border-radius:8px}
+.aerh{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.aerh h3{margin:0}
+.aer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.aer figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/2}.aer img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1)}
+@media(max-width:900px){.dtop,.dphotos{grid-template-columns:1fr}.dpar{grid-template-columns:repeat(2,minmax(0,1fr))}.aer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="drone"><img class="wm" src="ic/drone.png" alt="" aria-hidden="true"><div class="w">
+<span class="tag">Armada drone JagaPadi</span><h2 style="margin-top:12px">Dua drone, satu misi: memetakan lalu menyemprot</h2>
+<p class="lede">Drone multispektral memetakan kesehatan vegetasi dari udara. Setelah diagnosis di titik anomali, drone penyemprot menerima rute dan dosis dari perangkat portabel, lalu mengirim telemetri kembali ke peta GIS.</p>
+<div class="dtop">
+<figure class="dfig"><img src="img/ekosistem-drone.jpg" alt="Ilustrasi ekosistem perangkat portabel, server, chatbot, dan drone penyemprot" loading="lazy"><figcaption>Ekosistem Portable-AI-Drone: perangkat portabel, server edge, chatbot, peta NDVI, dan drone penyemprot (proposal RIKUB).</figcaption></figure>
+<div class="dcards">
+<div class="dcard"><h3><span class="ico" style="background:#2f7fb0"><img src="ic/map.png" alt=""></span>Drone pemetaan multispektral</h3><ul><li>DJI Matrice 350 RTK dengan kamera multispektral</li><li>LiDAR Livox Avia untuk pemodelan permukaan</li><li>Pengolahan peta NDVI dengan Pix4Dmapper dan ArcGIS</li><li>Hasil: peta kesehatan vegetasi dan zona anomali</li></ul></div>
+<div class="dcard"><h3><span class="ico" style="background:#d8402a"><img src="ic/drone.png" alt=""></span>Drone penyemprot presisi</h3><ul><li>Sistem smart sprayer dengan kontrol dosis otomatis</li><li>Flight controller Pixhawk Cube Black + GPS-RTK ZED-F9P</li><li>Komputasi onboard Jetson Orin untuk integrasi rekomendasi AI</li><li>Telemetri real-time ke perangkat portabel</li></ul></div>
+</div></div>
+<div class="dpar"><div><b>2–3 m</b><span>tinggi terbang, fase vegetatif</span></div><div><b>3,5–4 m</b><span>tinggi terbang, fase generatif</span></div><div><b>4–5 m/s</b><span>kecepatan semprot</span></div><div><b>3 L/menit</b><span>laju air semprot</span></div><div><b>4,15 ha</b><span>kapasitas per hari</span></div></div>
+<div class="dphotos">
+<figure><img src="img/tim-drone.jpg" alt="Tim konsorsium bersama drone penyemprot JagaPadi di lahan" loading="lazy"><figcaption>Drone sprayer JagaPadi saat pengujian produk</figcaption></figure>
+<figure><img src="img/uji-drone.jpg" alt="Persiapan uji terbang drone oleh tim" loading="lazy"><figcaption>Persiapan uji terbang</figcaption></figure>
+</div>
+<div class="aerh"><h3>Citra udara hasil akuisisi drone</h3><span class="small" style="color:#b9cfbf">Bahan pemetaan NDVI dan dataset model (proposal RIKUB)</span></div>
+<div class="aer"><figure><img src="img/udara-1.jpg" alt="Citra udara lahan sawah" loading="lazy"></figure><figure><img src="img/udara-2.jpg" alt="Citra udara kawasan permukiman dan rel" loading="lazy"></figure><figure><img src="img/udara-3.jpg" alt="Citra udara lahan dan jalan desa" loading="lazy"></figure><figure><img src="img/udara-4.jpg" alt="Citra udara greenhouse dan lahan" loading="lazy"></figure><figure><img src="img/udara-5.jpg" alt="Citra udara kawasan permukiman" loading="lazy"></figure></div>
+<p class="small" style="color:#b9cfbf;margin-top:14px">Spesifikasi diambil dari komponen yang dianggarkan dalam proposal RIKUB 2025–2026; parameter terbang dari algoritma dosis tahun 2.</p>
+</div></section>
+
+<style>
+#data{background:var(--gd);color:var(--on)}#data .lede,#data .small{color:#b9cfbf}#data .tag{background:#ffffff1f;color:var(--y)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px}
+#map{min-height:440px;background:#0a2716;border-radius:14px;border:1px solid #ffffff1f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips button{font:600 14px/1 Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #ffffff40;background:transparent;color:var(--on);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:var(--on);color:var(--gd)}.chips i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.dstat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#ffffff26;border-radius:12px;overflow:hidden;margin-top:22px}
+.dstat div{background:var(--gd);padding:14px}.dstat b{display:block;font-size:28px;color:var(--y);line-height:1.1}.dstat span{font-size:13px;color:#b9cfbf}
+.side h3{margin-top:4px}.obar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.obar i{height:14px;border-radius:4px;background:var(--c)}.obar b{text-align:right}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#10241a;font-size:13px;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px #0006;display:none;max-width:220px;line-height:1.35}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.ins div{border-top:2px solid var(--y);padding-top:12px}.ins b{font-size:26px;color:var(--y)}
+@media(max-width:860px){.dgrid,.ins{grid-template-columns:1fr}.dstat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="data"><div class="w">
+<span class="tag">Luaran 2026 · Dataset</span><h2 style="margin-top:12px">Wereng batang cokelat dan HDB mendominasi data penyakit padi Jember</h2>
+<p class="lede">Dataset intensitas penyakit padi tahun kedua dihimpun bersama Laboratorium Pengamatan HPT Jember dan POPT dari seluruh kecamatan Kabupaten Jember, Januari–Mei 2026. Titik berkoordinat menjadi dasar penentuan wilayah prioritas dan sistem pendukung keputusan.</p>
+<div class="dstat"><div><b>926</b><span>data pengamatan</span></div><div><b>31</b><span>kecamatan</span></div><div><b>175</b><span>desa</span></div><div><b>14</b><span>jenis OPT</span></div><div><b>5</b><span>bulan pengamatan</span></div></div>
+<div class="chips" id="chips" role="group" aria-label="Filter jenis OPT"></div>
+<div class="dgrid">
+<div><div class="fig" id="map"><svg id="mapSvg" role="img" aria-label="Sebaran titik pengamatan penyakit padi di Kabupaten Jember"></svg><div id="tip"></div></div>
+<p class="small" id="mapNote" style="margin-top:8px"></p></div>
+<div class="side"><h3>Jumlah data per OPT</h3><div id="obars"></div>
+<h3 style="margin-top:22px">Kecamatan dengan data terbanyak</h3><div id="kbars"></div></div>
+</div>
+<details class="dsfull"><summary>Tabel lengkap 926 data intensitas penyakit padi Jember 2026</summary>
+<div class="dsf"><label>Kecamatan<select id="fK"><option value="">Semua</option></select></label><label>OPT<select id="fO"><option value="">Semua</option></select></label><label>Cari desa/varietas<input id="fQ" type="search" placeholder="mis. Mayang, Inpari 32"></label></div>
+<div class="scroll"><table class="tb dstb"><thead><tr><th>Bulan</th><th>Kecamatan</th><th>Desa</th><th>Umur (HST)</th><th>Varietas</th><th>LT</th><th>OPT</th><th>Intensitas (%)</th><th>Kimia</th><th>Hayati</th></tr></thead><tbody id="dsB"><tr><td colspan="10">Memuat data…</td></tr></tbody></table></div>
+<div class="pg"><button class="btn ghost" id="pP">‹ Sebelumnya</button><span id="pI"></span><button class="btn ghost" id="pN">Berikutnya ›</button></div>
+<p class="small">Kolom sesuai tabel Laporan Kemajuan RIKUB Tim Polije 2026 (LT, Kimia, dan Hayati dalam satuan laporan sumber).</p></details>
+<style>.dsfull{margin-top:26px;background:#ffffff0d;border:1px solid #ffffff26;border-radius:14px;padding:4px 18px 14px}.dsfull summary{cursor:pointer;font-weight:700;font-size:17px;min-height:50px;display:flex;align-items:center}
+.dsf{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px}.dsf label{display:grid;gap:4px;font-size:13px;color:#c9dccd;flex:1 1 180px}.dsf select,.dsf input{min-height:44px;font:16px Archivo,sans-serif;border-radius:10px;border:1px solid #ffffff40;background:#0a2716;color:#f3f7ee;padding:0 10px}
+.dstb th{background:#ffffff14;color:#f3f7ee}.dstb td{border-color:#ffffff1f;color:#e6efe4}.dstb td:nth-child(n+4){white-space:nowrap}.pg{display:flex;align-items:center;gap:12px;justify-content:center;margin:12px 0}.pg .btn{border-color:#ffffff60;color:#f3f7ee}.pg span{font-size:14px}</style>
+<div class="ins">
+<div><b>59,7%</b><p class="small">data adalah WBC dan HDB, dua sasaran utama sistem deteksi.</p></div>
+<div><b>8,7%</b><p class="small">rata-rata intensitas serangan tikus, tertinggi di antara OPT utama.</p></div>
+<div><b>420 vs 9</b><p class="small">data dengan tindakan kimia dibanding hayati: ruang besar untuk Pengendalian Hama Terpadu.</p></div>
+</div>
+</div></section>
+
+<style>
+.dzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.dzc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.dzc img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.dzc div{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.dzc h3{font-size:17px;margin:0 0 2px}.dzc em{font-size:13px;color:var(--mut)}.dzc p{font-size:14px;margin:10px 0 12px;color:var(--mut)}
+.dzc button.det{background:var(--g);color:#fff}.dzc button{min-height:44px;font:600 14px Archivo,sans-serif;border:1px solid var(--g);color:var(--g);background:transparent;border-radius:10px;cursor:pointer}
+.dzc button:hover,.dzc button:focus-visible{background:var(--g);color:#fff;outline:none}
+.dzi{background:var(--gd);color:var(--on);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center}.dzi b{font-size:36px;color:var(--y);line-height:1.05}
+@media(max-width:960px){.dzg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="penyakit"><div class="w">
+<span class="tag">Dataset citra & tanah 2025</span><h2 style="margin-top:12px">Penyakit sasaran yang dikenali sistem</h2>
+<p class="lede">Foto gejala diambil langsung di lahan padi Jember bersamaan dengan pengukuran sensor tanah 7-in-1: suhu, kelembapan, konduktivitas, pH, N, P, K, dan indeks kesuburan.</p>
+<div class="dzg" id="dzg"></div>
+<p class="small" style="margin-top:14px">Foto dan uraian: Laporan Akhir Tim Polije RIKUB 2025. Tekan “Detail lengkap” untuk membaca gejala, rekomendasi pengendalian, dan analisis kondisi tanah setiap penyakit.</p>
+<h3 style="margin-top:34px">Klasifikasi kondisi lingkungan pemicu penyakit</h3>
+<p class="small">Rangkuman laporan 2025: rentang parameter lingkungan dan tanah tempat tiap penyakit cenderung muncul (ppm = mg/kg).</p>
+<div id="klas"><p class="small">Memuat tabel…</p></div><style>#klas td:not(:first-child){white-space:nowrap}#klas td:first-child{min-width:14em}</style>
+</div></section>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlgin"><button class="x" id="dlgX" aria-label="Tutup">×</button><div id="dlgB"></div></div></dialog>
+<style>
+#dlg{border:0;padding:0;border-radius:18px;width:min(980px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #000a}
+#dlg::backdrop{background:#06140cbf}.dlgin{position:relative;padding:clamp(18px,3vw,34px);overflow:auto;max-height:90vh}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--gd);color:#fff;font-size:24px;cursor:pointer;z-index:2}
+.dph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.dph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+#dlgB h3{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}#dlgB h5{font-size:15px;margin:16px 0 4px;color:var(--g)}#dlgB p,#dlgB li{font-size:15px;max-width:none}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.chs img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+details.raw summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(min-width:700px){.dph{grid-template-columns:1fr 1fr 2fr}.dph .lead{grid-row:span 1}}
+@media(max-width:700px){.dg2{grid-template-columns:1fr}}
+</style>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:22px}
+.field label{display:block;font-weight:700;margin:0 0 6px}.field{margin-bottom:18px}
+select{width:100%;font:16px Archivo,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-height:44px;font:600 15px Archivo,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+select:focus-visible,.seg button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.out{background:var(--gd);color:var(--on);border-radius:14px;padding:24px}
+.out .rx{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.25;margin:6px 0 18px;color:var(--y)}
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border-radius:10px;overflow:hidden}
+.params div{background:var(--gd);padding:12px}.params b{display:block;font-size:22px;white-space:nowrap}.params span{font-size:13px;color:#b9cfbf}
+.rep{margin-top:16px;padding:12px 14px;border-radius:10px;background:#ffffff14;font-size:15px}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}@media(max-width:420px){.params{grid-template-columns:1fr}}
+</style>
+<section class="band" id="algoritma"><div class="w">
+<span class="tag">Algoritma dosis tahun 2</span><h2 style="margin-top:12px">Coba alur rekomendasi penyemprotan</h2>
+<p class="lede">Alur keputusan berangkat dari hasil NDVI: penyakit diidentifikasi, bahan aktif dan dosis per m² ditentukan, lalu parameter terbang drone disesuaikan dengan fase tanaman. Zona NDVI merah disemprot ulang dua kali.</p>
+<div class="sim">
+<div class="card">
+<div class="field"><label for="dz">Hasil identifikasi penyakit</label><select id="dz"></select></div>
+<div class="field"><label id="fl">Fase tanaman padi</label><div class="seg" role="group" aria-labelledby="fl" id="fase"><button data-v="veg" aria-pressed="true">Vegetatif</button><button data-v="gen" aria-pressed="false">Generatif</button></div></div>
+<div class="field" style="margin:0"><label id="nl">Warna zona NDVI</label><div class="seg" role="group" aria-labelledby="nl" id="nd"><button data-v="red" aria-pressed="true">Merah</button><button data-v="other" aria-pressed="false">Kuning / hijau</button></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="small" style="color:#b9cfbf">Rekomendasi bahan aktif</span><div class="rx" id="rx"></div>
+<div class="params"><div><b id="ph"></b><span>ketinggian terbang</span></div><div><b>4–5 m/s</b><span>kecepatan</span></div><div><b>3 L/menit</b><span>laju air semprot</span></div></div>
+<div class="rep" id="rep"></div>
+</div></div>
+<div class="flowwrap"><figure><img src="img/flowchart-dosis.jpg" alt="Flowchart algoritma dosis penanganan penyakit padi tahun 2" loading="lazy"><figcaption>Flowchart “Algoritma Dosis Penanganan Penyakit pada Padi”, RIKUB tahun 2 (2026).</figcaption></figure>
+<div><h3>Cara kerja algoritma</h3><ol class="fl"><li><b>Inisiasi hasil NDVI.</b> Area anomali (warna merah) menandakan stres fisiologis; NDVI peka terhadap perubahan warna daun, degradasi klorofil, dan kerusakan jaringan.</li><li><b>Diagnosis diferensial.</b> Rangkaian pertanyaan ya/tidak memeriksa blast, hawar daun bakteri, busuk pelepah, tungro, bercak cokelat, gosong palsu, bercak cokelat sempit, dan busuk bulir.</li><li><b>Rekomendasi bahan aktif</b> beserta dosis terukur per m². Bila tidak ada gejala yang cocok: pemeliharaan sawah dengan Mankozeb 0,2 g/m².</li><li><b>Parameter penyemprotan</b> menurut fase: vegetatif 2–3 m, generatif 3,5–4 m; kecepatan 4–5 m/s; laju 3 L/menit. Ketinggian dan kecepatan drone sudah disesuaikan dengan dosis per m².</li><li><b>Ulangan</b>: zona NDVI merah disemprot 2 kali, selain itu cukup 1 kali, lalu dievaluasi dengan NDVI pascaintervensi.</li></ol>
+<p class="small">Jika satu petak terdapat lebih dari satu penyakit, 1–3 pestisida dapat dicampur.</p></div></div>
+<style>.flowwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:30px;align-items:start}.flowwrap figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.flowwrap img{width:100%;display:block}.flowwrap figcaption{font-size:13px;color:#4d6356;padding:8px 4px 0}.fl{padding-left:20px}.fl li{margin:10px 0}@media(max-width:860px){.flowwrap{grid-template-columns:1fr}}</style>
+<p class="small" style="margin-top:14px">Ilustrasi alur dari dokumen “Algoritma Dosis Penanganan Penyakit pada Padi” (RIKUB 2026). Sesuai masukan FGD, dosis akhir mengikuti label produk dan tingkat keparahan hanya informasi pendukung. Jika satu petak memiliki lebih dari satu penyakit, 1–3 pestisida dapat dicampur. Bukan pengganti rekomendasi POPT.</p>
+</div></section>
+
+<style>
+#fgd{background:var(--card);border-block:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;margin-top:22px;align-items:start}
+.fgimg{margin:0;border-radius:16px;overflow:hidden}.fgimg img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.who3 .card h3{font-size:17px}.who3 .card .small{margin-bottom:8px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}.pts div{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:14px 16px}.pts b{display:block;margin-bottom:4px}.pts p{font-size:14px;margin:0;color:var(--mut)}
+.cols2{columns:2 320px;column-gap:28px}.cols2 li{break-inside:avoid;margin:6px 0}
+@media(max-width:860px){.fg,.who3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="fgd"><div class="w">
+<span class="tag">Luaran 2026 · Focus Group Discussion</span><h2 style="margin-top:12px">Suara pengguna lapangan membentuk sistem rekomendasi</h2>
+<div class="fg"><figure class="fgimg"><img src="img/fgd.jpg" alt="Suasana FGD tim RIKUB bersama POPT dan mitra" loading="lazy"></figure><div id="fgdId"></div></div>
+<div class="two" style="margin-top:26px"><div><h3>Tujuan kegiatan</h3><ol id="fgdTu" class="cols2" style="columns:1"></ol></div><div><h3>Agenda pembahasan</h3><ol id="fgdAg"></ol><h3 style="margin-top:18px">Peserta</h3><ul><li>Tim RIKUB: PENS, ITS, dan Polije</li><li>Laboratorium Pengamatan Hama Penyakit Tanaman Pangan dan Hortikultura Jember</li><li>Petugas POPT Tanggul</li><li>Mitra industri dan pihak terkait implementasi teknologi</li></ul></div></div>
+<h3 style="margin-top:30px">Hasil pembahasan</h3>
+<div class="who3"><div class="card"><h3>Bapak Wawan</h3><p class="small">POPT Tanggul</p><div id="fgdW"></div></div><div class="card"><h3>Ibu Rahmi</h3><p class="small">POPT Tanggul</p><div id="fgdR"></div></div><div class="card"><h3>Farel</h3><p class="small">Tim PENS</p><div id="fgdF"></div></div></div>
+<h3 style="margin-top:30px">Matriks masukan dan tindak lanjut</h3><div class="scroll"><table class="tb stack" id="fgdMx"><thead><tr><th>No</th><th>Pemberi masukan</th><th>Pokok masukan</th><th>Implikasi terhadap sistem</th><th>Tindak lanjut</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:30px">Poin penting hasil FGD</h3><div class="pts" id="fgdP"></div>
+<h3 style="margin-top:30px">Kesimpulan</h3><div id="fgdK"></div>
+<p class="small">Sumber: Notulensi FGD, Laporan Kemajuan RIKUB Tim Polije 2026.</p>
+</div></section>
+
+<style>
+.soph{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
+.soph img{width:100%;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover}
+.tahap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:26px;counter-reset:t}
+.tahap div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;font-size:15px}
+.tahap div::before{counter-increment:t;content:counter(t);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:28px;border-bottom:1px solid var(--line)}.tabs button{flex:none;min-height:44px;padding:0 14px;border:0;background:transparent;font:600 15px Archivo,sans-serif;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--g);border-color:var(--g)}.tabs button:focus-visible{outline:2px solid var(--y)}
+.sopkv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.sopkv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.sopkv b{display:block;font-size:24px;color:var(--g);line-height:1.1}.sopkv span{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.soph{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sop"><div class="w">
+<span class="tag">Luaran 2026 · SOP</span><h2 style="margin-top:12px">SOP budidaya padi Inpari 32 HDB berbasis PM-AAS</h2>
+<div class="soph"><div><p class="lede">Pertanian Modern–Advanced Agricultural System (PM-AAS) memadukan mekanisasi, tanam rapat, dan pengelolaan berbasis teknologi digital. SOP ini menerapkan protokol PM-AAS secara utuh sambil menyesuaikan teknis budidaya agar potensi hasil Inpari 32 HDB tercapai tanpa terkendala kerebahan, wereng batang cokelat, dan blas.</p>
+<div class="sopkv"><div><b>≥ 7,5 t/ha</b><span>target GKG (nasional ±6,30; potensi 8,42)</span></div><div><b>Tabela 4:1</b><span>benih langsung, pola legowo</span></div><div><b>≤ 600 mdpl</b><span>sawah irigasi teknis dataran rendah</span></div></div></div>
+<figure style="margin:0"><img src="img/lahan-sop.jpg" alt="Lahan uji coba SOP Inpari 32 HDB di Polije" loading="lazy"><figcaption class="small" style="margin-top:6px">Lahan uji coba SOP di Polije (sedang berjalan).</figcaption></figure></div>
+<h3 style="margin-top:28px">Sembilan tahap budidaya</h3>
+<div class="tahap"><div>Persiapan lahan</div><div>Penyiapan benih</div><div>Penanaman sistem tabela</div><div>Pemupukan presisi</div><div>Pengelolaan air sistem AWD</div><div>Pengendalian gulma</div><div>Pengendalian OPT terpadu</div><div>Panen</div><div>Penanganan pascapanen</div></div>
+<div class="tabs" role="tablist" id="sopTabs"></div><div id="sopT" role="tabpanel" style="margin-top:14px"><p class="small">Memuat tabel SOP…</p></div>
+<p class="small">Sumber: SOP Budidaya Padi Varietas Inpari 32 HDB Berbasis Protokol PM-AAS, Politeknik Negeri Jember 2026 (lampiran Laporan Kemajuan RIKUB 2026).</p>
+</div></section>
+
+<style>
+#peta-jalan{background:var(--card);border-block:1px solid var(--line)}
+.road{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:26px}
+.ms{padding:0 22px 0 0;position:relative}.ms .yr{font:600 14px 'Archivo Narrow',sans-serif;color:var(--mut)}
+.ms .line{height:10px;border-radius:5px;background:var(--c);margin:10px 0 16px}
+.ms ul{padding-left:18px;margin:0;font-size:15px}.ms li{margin:5px 0}
+.wp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.wp div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}.wp b{color:var(--g)}.wp p{font-size:14px;margin:.4em 0 0}
+@media(max-width:860px){.road,.wp{grid-template-columns:1fr}.ms{margin-bottom:18px}}
+</style>
+<section class="band" id="peta-jalan"><div class="w">
+<span class="tag">Peta jalan konsorsium</span><h2 style="margin-top:12px">Tiga milestone menuju hilirisasi</h2>
+<div class="road">
+<div class="ms" style="--c:#9aa79e"><span class="yr">Milestone 1 · s.d. 2024 · TKT 4</span><div class="line"></div><h3>Pra-konsorsium</h3><ul><li>Aplikasi pendeteksi hama & penyakit padi v.1 dan v.2</li><li>Pemodelan awal kesehatan padi dari data NDVI</li><li>Perangkat portabel v.1 dan v.2 (Raspberry Pi + kamera 64MP)</li></ul></div>
+<div class="ms" style="--c:var(--g)"><span class="yr">Milestone 2 · 2025–2026 · TKT 5–6</span><div class="line"></div><h3>Konsorsium RIKUB</h3><ul><li><b>2025:</b> pengembangan & integrasi: perangkat portabel AI, drone sprayer v.1, chatbot LLM, model dosis pestisida</li><li><b>2026:</b> integrasi end-to-end, penyemprotan otomatis berbasis NDVI, dashboard web GIS, validasi multilokasi</li></ul></div>
+<div class="ms" style="--c:var(--y)"><span class="yr">Milestone 3 · 2027–2030 · TKT 7–9</span><div class="line"></div><h3>Pascakonsorsium</h3><ul><li>Implementasi skala luas & model bisnis</li><li>Komersialisasi bersama mitra industri</li><li>Ekspansi SOP, varietas, dan komoditas lain</li></ul></div>
+</div>
+<h3 style="margin-top:30px">Paket kerja tahun kedua (2026)</h3>
+<div class="wp"><div><b>WP 5</b><p>Integrasi, validasi, dan penyempurnaan perangkat modular portabel v.2</p></div><div><b>WP 6</b><p>Drone sprayer otomatis v.2 dan integrasi rekomendasi AI</p></div><div><b>WP 7</b><p>Web mapping dan integrasi chatbot prediktif</p></div><div><b>WP 8</b><p>Validasi dan penyempurnaan model rekomendasi dosis pestisida</p></div></div>
+</div></section>
+
+<style>
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:24px}.covers figure{margin:0}.covers img{display:block;width:100%;aspect-ratio:3/4.2;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px #10241a26;background:#fff}.covers figcaption{font-size:13px;color:var(--mut);margin-top:8px;text-align:center}
+@media(max-width:760px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.out-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.oi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.oi .st{grid-row:span 2;font:600 12px/1 'Archivo Narrow',sans-serif;padding:7px 9px;border-radius:6px;white-space:nowrap;background:var(--c);color:#fff}
+.oi h3{font-size:17px;margin:0}.oi p{font-size:14px;color:var(--mut);margin:0}
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}.pubs a{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-top:5px solid var(--g);border-radius:14px;text-decoration:none;background:var(--card);transition:transform .25s,box-shadow .25s}
+.pubs a:hover,.pubs a:focus-visible{transform:translateY(-3px);box-shadow:0 14px 30px #10241a1f;outline:none}.pubs b{font-size:17px;line-height:1.3}.pubs .pv{font:600 13px "Archivo Narrow",sans-serif;color:var(--g)}.pubs .pa{font-size:13px;color:var(--mut)}.pubs .pn{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:900px){.pubs{grid-template-columns:1fr}}
+@media(max-width:760px){.out-list{grid-template-columns:1fr}}
+</style>
+<section class="band" id="luaran"><div class="w">
+<span class="tag">Luaran</span><h2 style="margin-top:12px">Paten, hak cipta, publikasi internasional, buku, dan SOP</h2>
+<div class="covers"><figure><img src="img/cover-paten.jpg" alt="Sertifikat Paten Sederhana IDS000015678" loading="lazy"><figcaption>Sertifikat paten</figcaption></figure><figure><img src="img/cover-buku.jpg" alt="Sampul buku Algoritma Penentuan Dosis Pestisida pada Tanaman Padi" loading="lazy"><figcaption>Buku referensi</figcaption></figure><figure><img src="img/cover-artikel.jpg" alt="Halaman naskah artikel karakteristik tanah" loading="lazy"><figcaption>Naskah artikel tanah</figcaption></figure><figure><img src="img/loa-jutif.jpg" alt="Letter of Acceptance JUTIF" loading="lazy"><figcaption>LoA JUTIF</figcaption></figure><figure><img src="img/cover-sop.jpg" alt="Sampul SOP Budidaya Padi Inpari 32 HDB" loading="lazy"><figcaption>SOP Inpari 32 HDB</figcaption></figure></div>
+<div class="out-list">
+<div class="oi" style="--c:#1d6b3a"><span class="st">Granted</span><h3>Paten Sederhana IDS000015678: Alat Kendali Cerdas untuk Sistem Pertanian Presisi</h3><p>Pemegang: PENS. Diterima 11 November 2025, diberikan 30 Oktober 2026, 5 klaim, 11 inventor lintas PENS–ITS–Polije.</p></div>
+<div class="oi" style="--c:#1d6b3a"><span class="st">Granted</span><h3>Hak cipta: implementasi model YOLO pada platform Jetson untuk deteksi visual penyakit padi</h3><p>Luaran tambahan 2025.</p></div>
+<div class="oi" style="--c:#1d6b3a"><span class="st">Granted</span><h3>Hak cipta: antarmuka GIS berbasis PyQt6 dan Leaflet untuk visualisasi geospasial wilayah Jember</h3><p>Luaran tambahan 2025.</p></div>
+<div class="oi" style="--c:#1d6b3a"><span class="st">Granted</span><h3>Hak cipta: sistem identifikasi HPT padi berbasis LLM Light+ dengan parameter suhu, kelembapan, dan pH tanah</h3><p>Luaran tambahan 2025.</p></div>
+<div class="oi" style="--c:#1d6b3a"><span class="st">Terbit</span><h3>2 artikel International Journal of Intelligent Engineering &amp; Systems</h3><p>Vol. 19 No. 12, 2026: DaYa-YOLO (deteksi hama-penyakit padi di perangkat edge) dan uji sumber kesepakatan kunci Wi-Fi RSSI.</p></div>
+<div class="oi" style="--c:#2f7fb0"><span class="st">Purwarupa</span><h3>Drone sprayer v.1 dan v.2</h3><p>Purwarupa laik industri; capaian lebih dari 75% pada 2025.</p></div>
+<div class="oi" style="--c:#2f7fb0"><span class="st">Accepted</span><h3>Rice Leaf Disease Detection Using Comparative Transfer Learning with Data Leakage and Calibration Assessment</h3><p>Jurnal Teknik Informatika (JUTIF), SINTA 2. LoA 1 Mei 2026; terbit Vol. 7 No. 6, Desember 2026. Penulis Polije & PENS.</p></div>
+<div class="oi" style="--c:#b9861c"><span class="st">Naskah</span><h3>Analisis Karakteristik Tanah dan Hubungannya dengan Penyakit pada Tanaman Padi di Kabupaten Jember</h3><p>9 lahan di Tempurejo, Sumbersari, Ledokombo; 8 parameter tanah. Target jurnal SINTA 2 bidang pertanian.</p></div>
+<div class="oi" style="--c:#1d6b3a"><span class="st">Terbit</span><h3>Buku: Algoritma Penentuan Dosis Pestisida pada Tanaman Padi</h3><p>Pendekatan data empiris untuk perlindungan tanaman presisi. PT Bukuloka Literasi Bangsa, 9 September 2026; 8 penulis Polije & PENS.</p></div>
+<div class="oi" style="--c:#b9861c"><span class="st">Uji coba</span><h3>SOP Budidaya Padi Inpari 32 HDB berbasis protokol PM-AAS</h3><p>Tabela pola legowo 4:1, sawah irigasi teknis ≤600 mdpl; target ≥7,5 t/ha GKG. Sedang diuji di lahan Polije.</p></div>
+<div class="oi" style="--c:#2f7fb0"><span class="st">Terlaksana</span><h3>Focus Group Discussion pengguna, 18 Juli 2026</h3><p>Tim RIKUB, Lab. Pengamatan HPT Jember, POPT Tanggul, dan mitra industri; 8 masukan dengan 8 tindak lanjut desain.</p></div>
+</div>
+<h3 style="margin-top:30px">Publikasi tim konsorsium</h3>
+<div class="pubs">
+<a href="https://openurl.ebsco.com/EPDB%3Agcd%3A11%3A7046443/detailv2?sid=ebsco%3Aplink%3Acrawler-gcd&amp;id=ebsco%3Agcd%3A199038742&amp;crl=c&amp;jrnl=2185310X&amp;link_origin=scholar.google.com" target="_blank" rel="noopener"><span class="pv">International Journal of Intelligent Engineering &amp; Systems · 2026 · 19(12): 21</span><b>DaYa-YOLO: Substituting a Frozen Colorimetric Prior for Learned Attention in Edge-deployed Rice Pest and Disease Detection</b><span class="pa">Yuliana, Dananjaya, Ahtar Lakadimu, Muna, Darmawan, Samsono Hadi, Dinata, Firgiyanto, Setyohadi</span><span class="pn">Deteksi 13 kelas hama-penyakit padi di lapangan; mAP50 0,707 setara YOLO11; 8 dari 10 arsitektur berhasil berjalan di Jetson Nano. DOI 10.22266/ijies2026.1231.02</span></a>
+<a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=1ZRCtA8AAAAJ&amp;sortby=pubdate&amp;citation_for_view=1ZRCtA8AAAAJ:g3aElNc5_aQC" target="_blank" rel="noopener"><span class="pv">International Journal of Intelligent Engineering &amp; Systems · 2026 · 19(12): 243</span><b>Where Does the Agreement Come from? An Agreement-source Test for Rank-order Key Transport on Commodity Wi-Fi RSSI</b><span class="pa">Ahtar Lakadimu, Yuliana, Karlita, Muna, Darmawan, Samsono Hadi, Dinata, Firgiyanto, Attamimi, Dikairono, Riskiawan, Setyohadi, Mardiyanto, Ikhsan</span><span class="pn">Pengujian sumber kesepakatan kunci pada pembangkitan kunci lapisan fisik berbasis RSSI Wi-Fi, mendukung keamanan data sistem.</span></a>
+<a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=1ZRCtA8AAAAJ&amp;sortby=pubdate&amp;citation_for_view=1ZRCtA8AAAAJ:EYYDruWGBe4C" target="_blank" rel="noopener"><span class="pv">Buku referensi · PT Bukuloka Literasi Bangsa · 9 September 2026</span><b>Algoritma Penentuan Dosis Pestisida pada Tanaman Padi: Pendekatan Data Empiris untuk Perlindungan Tanaman Presisi</b><span class="pa">Riskiawan, Setyohadi, Firgiyanto, Dinata, Yuliana, Samsono Hadi, Muna, Darmawan</span><span class="pn">Konsep perlindungan tanaman, penyakit utama padi, dan algoritma penentuan jenis serta dosis pestisida berbasis NDVI, IoT, dan AI.</span></a>
+</div>
+</div></section>
+
+<style>
+#galeri{overflow:hidden;background:var(--gd);color:var(--on)}#galeri .tag{background:#ffffff1f;color:var(--y)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:22px;scrollbar-color:#ffffff40 transparent}
+.gal figure{flex:none;scroll-snap-align:start;margin:0;width:min(440px,82vw)}
+.gal img{display:block;width:100%;height:300px;object-fit:cover;border-radius:12px}
+.gal figcaption{font-size:14px;color:#c9dccd;margin-top:8px}
+.gnav{display:flex;gap:8px;margin-left:auto}.gnav button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff50;background:transparent;color:var(--on);font-size:20px;cursor:pointer}
+.gnav button:hover,.gnav button:focus-visible{background:var(--on);color:var(--gd);outline:none}
+.ghead{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+</style>
+<section class="band" id="galeri" style="padding-bottom:0"><div class="w">
+<div class="ghead"><div><span class="tag">Dokumentasi</span><h2 style="margin:12px 0 0">Uji lapangan, koordinasi, dan kolaborasi mitra</h2></div>
+<div class="gnav"><button id="gp" aria-label="Foto sebelumnya">←</button><button id="gn" aria-label="Foto berikutnya">→</button></div></div>
+<div class="gal" id="gal" tabindex="0" aria-label="Galeri foto kegiatan">
+<figure><img src="img/tim-lapangan.jpg" alt="Tim konsorsium dan petani dengan spanduk kegiatan di lahan" loading="lazy"><figcaption>Pengujian produk bersama petani dan tim konsorsium</figcaption></figure>
+<figure><img src="img/tim-drone.jpg" alt="Tim berfoto bersama drone penyemprot" loading="lazy"><figcaption>Uji drone sprayer JagaPadi di lahan</figcaption></figure>
+<figure><img src="img/uji-drone.jpg" alt="Persiapan uji drone oleh tim" loading="lazy"><figcaption>Persiapan penerbangan drone oleh tim</figcaption></figure>
+<figure><img src="img/lahan-sop.jpg" alt="Lahan uji coba padi Inpari 32 HDB di Polije" loading="lazy"><figcaption>Lahan uji coba SOP Inpari 32 HDB, Polije</figcaption></figure>
+<figure><img src="img/fgd.jpg" alt="Diskusi kelompok terpumpun bersama POPT dan mitra" loading="lazy"><figcaption>FGD bersama POPT, Lab. HPT, dan mitra industri</figcaption></figure>
+<figure><img src="img/rapat-alat.jpg" alt="Rapat tim dengan perangkat portabel di meja" loading="lazy"><figcaption>Rapat teknis integrasi perangkat portabel</figcaption></figure>
+<figure><img src="img/rapat-tim.jpg" alt="Rapat koordinasi tim konsorsium" loading="lazy"><figcaption>Rapat koordinasi tim konsorsium</figcaption></figure>
+<figure><img src="img/koordinasi.jpg" alt="Diskusi koordinasi dengan mitra" loading="lazy"><figcaption>Koordinasi dengan mitra</figcaption></figure>
+<figure><img src="img/daring.jpg" alt="Rapat daring pemantauan uji" loading="lazy"><figcaption>Rapat daring lintas institusi</figcaption></figure>
+</div></div><div class="paddy" aria-hidden="true" style="margin-top:clamp(28px,4vw,56px)"></div></section>
+
+<style>
+#tim{background:var(--card);border-block:1px solid var(--line)}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.team{border-top:6px solid var(--c);background:var(--bg);border-radius:0 0 14px 14px;padding:18px}
+.team .lg{height:58px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:14px;width:fit-content}.team .lg img{height:42px;width:auto;display:block}
+.team .who{font:600 13px 'Archivo Narrow',sans-serif;color:var(--mut)}.team h3{margin:.25em 0 .2em}.team .role{font-size:14px;color:var(--mut);margin-bottom:10px}
+.team ul{list-style:none;padding:0;margin:0;font-size:15px}.team li{padding:6px 0;border-top:1px solid var(--line)}.team li small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:960px){.teams{grid-template-columns:1fr 1fr}}@media(max-width:560px){.teams{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tim"><div class="w">
+<span class="tag">Tim konsorsium</span><h2 style="margin-top:12px">Tiga perguruan tinggi, satu mitra industri</h2>
+<div class="teams">
+<div class="team" style="--c:#2f7fb0"><div class="lg"><img src="logo/pens.png" alt="Logo PENS"></div><span class="who">Tim 1 · Ketua konsorsium</span><h3>PENS</h3><div class="role">AI modular portabel, diagnosis HPT, web mapping, UI & chatbot</div><ul><li>Mike Yuliana<small>Ketua konsorsium</small></li><li>Hendri Darmawan<small>Model AI & backend</small></li><li>Mochammad Zen Samsono Hadi<small>Perangkat keras, sensor, firmware, GCS</small></li><li>Nailul Muna<small>Pemrosesan citra & integrasi chatbot</small></li></ul></div>
+<div class="team" style="--c:#e07f2c"><div class="lg"><img src="logo/its.png" alt="Logo ITS"></div><span class="who">Tim 2</span><h3>ITS</h3><div class="role">Sistem drone NDVI dan aktuator sprayer</div><ul><li>Muhammad Attamimi<small>Ketua Tim 2 · integrasi perangkat keras</small></li><li>Rudy Dikairono<small>Desain & integrasi drone</small></li><li>Ronny Mardiyanto<small>Firmware & kendali UAV</small></li><li>Aqshal Nur Ihsan<small>Mahasiswa · integrasi drone–server</small></li></ul></div>
+<div class="team" style="--c:#1d6b3a"><div class="lg"><img src="logo/polije.png" alt="Logo Politeknik Negeri Jember"><img src="logo/j.png" alt="Logo brand Polije"><img src="logo/blu.png" alt="BLU Speed Polije"></div><span class="who">Tim 3</span><h3>Politeknik Negeri Jember</h3><div class="role">Uji lapangan, validasi data, chatbot, budidaya & dosis pestisida</div><ul><li>Hendra Yufit Riskiawan<small>Ketua Tim 3 · uji lapangan & validasi</small></li><li>Refa Firgiyanto<small>Data pertanian, hama & penyakit tanaman</small></li><li>Gallyndra Fatkhu Dinata<small>Pengumpulan data & validasi model</small></li><li>Dwi Putro Sarwo Setyohadi<small>Algoritma & integrasi sistem</small></li></ul></div>
+<div class="team" style="--c:#b9861c"><div class="lg"><img src="logo/tim.png" alt="Logo TIMCorp"></div><span class="who">Mitra DUDI</span><h3>PT Techno Internasional Mandira (TIMCorp)</h3><div class="role">Mitra hilirisasi: desain sistem, validasi lapangan, unit drone uji, rencana bisnis</div><ul><li>Ir. Bintang Juliarso, MBA</li></ul><p class="small" style="margin-top:12px">Validator lapangan: Lab. Pengamatan HPT Tanaman Pangan & Hortikultura Jember dan POPT Tanggul.</p></div>
+</div>
+</div></section>
+
+<style>
+.mou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:20px}
+.mou ol{padding-left:20px;margin:0;font-size:15px}.mou li{margin:6px 0}
+.addr{display:grid;gap:12px;margin-top:8px}.addr div{border-left:4px solid var(--c);padding:4px 0 4px 14px;font-size:15px}.addr b{display:block}
+@media(max-width:860px){.mou{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kerja-sama"><div class="w">
+<span class="tag">Kerja sama kelembagaan</span><h2 style="margin-top:12px">Nota Kesepahaman tiga pihak PENS–ITS–Polije</h2>
+<p class="lede">Nota Kesepahaman tentang pendidikan, penelitian, pengabdian kepada masyarakat, pengembangan sumber daya, inovasi, dan alih teknologi disiapkan untuk jangka 5 tahun dan ditindaklanjuti dengan perjanjian kerja sama paling lambat 6 bulan setelah penandatanganan. Status: dalam proses penandatanganan.</p>
+<div class="mou">
+<div><h3>Ruang lingkup</h3><ol><li>Pendidikan, penelitian, pengabdian, dan pelatihan</li><li>Kolaborasi riset dan pengembangan sumber daya</li><li>Kegiatan dan kajian ilmiah, seminar, lokakarya</li><li>Pengembangan kompetensi SDM</li><li>Pertukaran mahasiswa dan pembelajaran lintas PT</li><li>Kerja praktik, magang, dan tugas akhir mahasiswa</li><li>Magang, pertukaran, dan studi lanjut dosen/peneliti</li><li>Penggunaan sarana prasarana bersama</li><li>Publikasi dan pemberitaan</li><li>Kegiatan lain yang disepakati</li></ol></div>
+<div><h3>Para pihak</h3><div class="addr">
+<div style="--c:#2f7fb0"><b>Politeknik Elektronika Negeri Surabaya</b>Kampus PENS, Jl. Raya ITS, Keputih, Sukolilo, Surabaya 60111 · 031-5947280 · kerjasama@div.pens.ac.id</div>
+<div style="--c:#e07f2c"><b>Institut Teknologi Sepuluh Nopember</b>Kampus ITS Sukolilo, Jl. Raya ITS, Keputih, Sukolilo, Surabaya 60111</div>
+<div style="--c:#1d6b3a"><b>Politeknik Negeri Jember</b>Jl. Mastrip Kotak Pos 164, Sumbersari, Jember 68101 · (0331) 333533 · kerjasama@polije.ac.id</div>
+</div></div></div>
+</div></section>
+
+<style>
+footer{background:var(--gd);color:#b9cfbf;font-size:14px}footer b{color:var(--on)}
+footer .w{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}.flogo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:#fff;border-radius:12px;padding:12px 18px;width:100%}.flogo img{height:40px;width:auto}.flogo .sep{width:1px;align-self:stretch;background:#d8e2d3}
+</style>
+<div class="paddy dk" aria-hidden="true" style="background-color:var(--bg)"></div><footer class="band"><div class="w"><div class="flogo"><img src="logo/kemdikti.png" alt="Kemdiktisaintek"><img src="logo/berdampak.png" alt="Diktisaintek Berdampak"><span class="sep"></span><img src="logo/pens.png" alt="PENS"><img src="logo/its.png" alt="ITS"><img src="logo/polije.png" alt="Politeknik Negeri Jember"><img src="logo/j.png" alt="Logo brand Polije"><img src="logo/blu.png" alt="BLU Speed Polije"><img src="logo/tim.png" alt="TIMCorp"></div><div><b>Konsorsium Smart-Padi · JagaPadi</b><br>Skema Riset Konsorsium Unggulan Berdampak (RIKUB) 2025–2026</div>
+<div>Didanai Direktorat Penelitian dan Pengabdian kepada Masyarakat,<br>Ditjen Riset dan Pengembangan, Kemdiktisaintek</div></div></footer>
+
+<script>
+{
+const PTS=[["Mayang","Mrawan","Blas",2.87,-8.2066,113.7577,1],["Mayang","Mayang","Blas",5.92,-8.2066,113.7577,1],["Silo","Sumberjati","Blas",5.55,-8.1867,113.8853,1],["Ledokombo","Sumbersalak","Blas",6.67,-8.1679,113.877,1],["Panti","Pakis","Blas",11.11,-8.1333,113.5956,1],["Sukorambi","Sukorambi","Blas",5.56,-8.1675,113.6654,1],["Bangsalsari","Tisnogambar","Blas",8.89,-8.2156,113.5147,1],["Umbulsari","Tanjungsari","Blas",5.56,-8.2683,113.4402,1],["Jelbuk","Panduman","Blas",5.56,-8.542,113.5246,1],["Arjasa","Arjasa","Blas",6.67,-8.1232,113.7566,1],["Pakusari","Pakusari","Blas",4.44,-8.1227,113.7687,1],["Pakusari","Kertosari","Blas",6.67,-8.1314,113.7456,1],["Tempurejo","Pondokrejo","Blas",10.0,-8.3491,113.6669,1],["Kencong","Wonorejo","HDB",6.3,-8.2703,113.386,1],["Sumberbaru","Sumberagung","HDB",8.15,-8.1787,113.3796,1],["Umbulsari","Tegalwangi","HDB",6.3,-8.2668,113.4673,1],["Umbulsari","Paleran","HDB",5.19,-8.2201,113.5058,1],["Ambulu","Sumberejo","HDB",4.44,-8.4021,113.5917,1],["Wuluhan","Glundengan","HDB",5.56,-8.2822,113.5608,1],["Puger","Mojosari","HDB",6.67,-8.3554,113.4507,1],["Bangsalsari","Langkap","HDB",7.78,-8.2113,113.5227,1],["Semboro","Sidomulyo","HDB",7.41,-8.1555,113.4302,1],["Semboro","Rejoagung","HDB",7.41,-8.2014,113.4109,1],["Tanggul","Selodakon","HDB",4.82,-8.1416,113.5241,1],["Mumbulsari","Suco","HDB",4.44,-8.2689,113.7441,1],["Kalisat","Sumberketempah","HDB",5.55,-8.1154,113.8264,1],["Pakusari","Pakusari","HDB",4.44,-8.1227,113.7687,1],["Ajung","Sukamakmur","PBP",8.89,-8.2353,113.6273,1],["Ajung","Pancakarya","PBP",11.11,-8.2269,113.6552,1],["Ajung","Wirowongso","PBP",12.22,-8.2298,113.6947,1],["Jenggawah","sruni","PBP",15.56,-8.2548,113.6594,1],["Mumbulsari","Mumbulsari","PBP",11.11,-8.2488,113.7309,1],["Mumbulsari","Lampeji","PBP",8.89,-8.249,113.7618,1],["Mayang","Mayang","PBP",9.14,-8.1928,113.7836,1],["Semboro","Pondok joyo","PBP",3.9,-8.1767,113.4059,1],["Jombang","Ngampelrejo","PBP",18.4,-8.1111,113.4059,1],["Kencong","Kraton","PBP",6.0,-8.2775,113.3516,1],["Gumukmas","Kepanjen","PBP",6.29,-8.3329,113.3735,1],["Gumukmas","Purwoasri","PBP",6.31,-8.2886,113.419,1],["Sumberbaru","Karangbayat","PBP",12.72,-8.1017,113.406,1],["Tanggul","Klatakan","PBP",4.93,-8.2009,113.4746,1],["Jombang","Jombang","Tikus",6.25,-8.2357,113.3611,1],["Jombang","Wringinagung","Tikus",7.5,-8.231,113.342,1],["Kencong","Wonorejo","Tikus",5.19,-8.2618,113.392,1],["Kencong","Cakru","Tikus",8.8,-8.2915,113.3323,1],["Sukorambi","Sukorambi","Tikus",13.33,-8.165,113.6673,1],["Sumbersari","Kranjingan","Tikus",4.0,-8.199,113.7145,1],["Sumbersari","Wirolegi","Tikus",5.0,-8.194,113.7474,1],["Tanggul","Darungan","Tikus",9.64,-8.1521,113.4851,1],["Rambipuji","Rowotamtu","Tikus",10.0,-8.1836,113.6101,1],["Rambipuji","Rambigundam","Tikus",10.0,-8.1957,113.6103,1],["Wuluhan","Dukuhdempok","Tikus",8.89,-8.316,113.5433,1],["Jombang","Jombang","WBC",0.0,-8.2588,113.3482,1],["Kencong","Cakru","WBC",1.1,-8.2907,113.3149,1],["Sumberbaru","Rowotengah","WBC",19.26,-8.2054,113.7123,1],["Sumberbaru","Yosorati","WBC",19.26,-8.083,113.2267,1],["Rambipuji","Pecoro","WBC",5.56,-8.1882,113.5986,1],["Rambipuji","Kaliwining","WBC",0.0,-8.2165,113.6178,1],["Rambipuji","Rambigundam","WBC",0.0,-8.196,113.6088,1],["Rambipuji","Rambipuji","WBC",3.33,-8.2177,113.6039,1],["Tanggul","Klatakan","WBC",3.33,-8.2021,113.4819,1],["Tanggul","Selodakon","WBC",2.59,-8.1658,113.496,1],["Tanggul","Tanggul Wetan","WBC",0.0,-8.1848,113.4585,1],["Semboro","Pondok Joyo","WBC",0.0,-8.1736,113.4122,1],["Ledokombo","Sumberbulus","WBC",8.89,-8.1367,113.9014,1],["Ledokombo","Sumberlesung","WBC",10.37,-8.1536,113.8863,1],["Panti","Glagahwero","WBC",7.78,-8.211,113.5227,1],["Panti","Kemuningsari Lor","WBC",4.44,-8.1011,113.3623,1],["Sukorambi","Jubung","WBC",6.67,-8.2039,113.6356,1],["Jelbuk","Biting","WBC",0.0,-8.1232,113.7566,1],["Patrang","Patrang","WBC",15.56,-8.141,113.698,1],["Patrang","Banjarsengon","WBC",0.0,-8.1347,113.7244,1],["Patrang","Jumerto","WBC",0.0,-8.144,113.701,1],["Patrang","Bintoro","WBC",0.0,-8.136,113.679,1],["Kalisat","Sumberkalong","WBC",8.89,-8.0766,113.7949,1],["Kalisat","Ajung","WBC",0.0,-8.1247,113.8193,1],["Sukowono","Sumberdanti","WBC",0.0,-8.0484,113.8489,1],["Sukowono","Dawuhan Mangli","WBC",5.55,-8.052,113.8477,1],["Sukowono","Sukowono","WBC",0.0,-8.0621,113.8261,1],["Sukowono","Arjasa","WBC",0.0,-8.0725,113.8526,1],["Silo","Sumberjati","WBC",8.51,-8.1952,113.8701,1],["Silo","Sempolan","WBC",3.33,-8.1946,113.8666,1],["Ledokombo","Sumberbulus","WBC",6.67,-8.1397,113.8866,1],["Ledokombo","Sumberbulus","WBC",26.7,-8.1354,113.8926,1],["Jelbuk","Jelbuk","HPP",11.11,-8.456,113.4432,1],["Pakusari","Patemon","HPP",4.44,-8.1227,113.7687,1],["Ajung","Klompangan","HPP",10.0,-8.2366,113.6524,1],["Ajung","Mangaran","HPP",7.78,-8.2882,113.5924,1],["Mumbulsari","Karangkedawung","HPP",10.0,-8.2337,113.759,1],["Sumberjambe","Randu Agung","Lalat Daun",6.67,-8.0954,113.8807,1],["Jelbuk","Sugerkidul","Anjing Tanah",10.37,-8.456,113.4432,1],["Sumberjambe","Jambearum","Keong Mas",7.56,-8.0328,113.9134,1],["Sukorambi","Sukorambi","Blas",5.56,-8.1675,113.6654,1],["Bangsalsari","Tisnogambar","Blas",8.89,-8.2156,113.5147,1],["Umbulsari","Tanjungsari","Blas",0.0,-8.2683,113.4402,1],["Jelbuk","Panduman","Blas",0.0,-8.542,113.5246,1],["Jelbuk","Sukojember","Blas",5.56,-8.5428,113.5246,1],["Arjasa","Arjasa","Blas",0.0,-8.1232,113.7566,1],["Arjasa","Biting","Blas",6.67,-8.1232,113.7566,1],["Pakusari","Pakusari","Blas",0.0,-8.1227,113.7687,1],["Pakusari","Kertosari","Blas",0.0,-8.1314,113.7456,1],["Pakusari","Patemon","Blas",6.67,-8.1314,113.7456,1],["Tempurejo","Pondokrejo","Blas",10.0,-8.3491,113.6669,1],["Panti","Kemuning Lor","Blas",4.44,-8.101,113.3645,1],["Ambulu","Pontang","Blas",10.0,-8.35563,113.6397,1],["Wuluhan","Kesilir","Blas",10.0,-8.3368,113.5888,1],["Kencong","Wonorejo","HDB",7.78,-8.3005,113.3782,1],["Sumberbaru","Sumberagung","HDB",8.15,-8.1787,113.3796,1],["Sumberbaru","Rowotengah","HDB",8.89,-8.1489,113.4061,1],["Sumberbaru","Karangbayat","HDB",7.78,-8.1017,113.406,1],["Umbulsari","Tegalwangi","HDB",0.0,-8.2668,113.4673,1],["Umbulsari","Paleran","HDB",6.3,-8.2201,113.5058,1],["Ambulu","Sumberejo","HDB",4.44,-8.4021,113.5917,1],["Puger","Mojosari","HDB",6.67,-8.3554,113.4507,1],["Bangsalsari","Langkap","HDB",7.78,-8.2113,113.5227,1],["Bangsalsari","Langkap","HDB",13.33,-8.2109,113.5233,1],["Bangsalsari","Tisnogambar","HDB",11.11,-8.1915,113.5691,1],["Semboro","Rejoagung","HDB",0.0,-8.2014,113.4109,1],["Tanggul","Selodakon","HDB",5.56,-8.1416,113.5241,1],["Mumbulsari","Suco","HDB",4.44,-8.2689,113.7441,1],["Kalisat","Sumberketempah","HDB",5.55,-8.1154,113.8264,1],["Pakusari","Pakusari","HDB",0.0,-8.1227,113.7687,1],["Pakusari","Bedadung","HDB",4.44,-8.1227,113.7687,1],["Ajung","Ajung","HDB",4.44,-8.21924,113.66765,1],["Sukorambi","Jubung","HDB",10.0,-8.3663,113.3814,1],["Jombang","Ngampelrejo","HDB",7.78,-8.2097,113.3725,1],["Silo","Garahan","HDB",7.4,-8.2128,113.91557,1],["Balung","Balung Kulon","HDB",4.44,-8.2916,113.5214,1],["Balung","Karangduren","HDB",5.56,-8.2713,113.4851,1],["Patrang","Baratan","HDB",8.89,-8.141,113.698,1],["Patrang","Slawu","HDB",10.0,-8.144,113.701,1],["Patrang","Jember Lor","HDB",8.89,-8.165,113.813,1],["Ajung","Sukamakmur","PBP",0.0,-8.2353,113.6273,1],["Ajung","Pancakarya","PBP",0.0,-8.2269,113.6552,1],["Ajung","Wirowongso","PBP",10.0,-8.22469,113.69187,1],["Jenggawah","sruni","PBP",0.0,-8.2548,113.6594,1],["Mumbulsari","Mumbulsari","PBP",11.11,-8.2488,113.7309,1],["Mumbulsari","Lampeji","PBP",8.89,-8.249,113.7618,1],["Mayang","Mayang","PBP",9.14,-8.1928,113.7836,1],["Jombang","Ngampelrejo","PBP",0.0,-8.20835,113.37305,1],["Kencong","Kraton","PBP",10.9,-8.2775,113.3516,1],["Gumukmas","Purwoasri","PBP",6.31,-8.2886,113.419,1],["Tanggul","Klatakan","PBP",1.48,-8.2009,113.4746,1],["Jenggawah","Kemuningsari","PBP",8.89,-8.29216,113.59248,1],["Jenggawah","Kertonegoro","PBP",7.78,-8.29724,113.60036,1],["Jombang","Jombang","Tikus",6.25,-8.2588,113.3482,1],["Jombang","Wringinagung","Tikus",0.0,-8.231,113.342,1],["Kencong","Cakru","Tikus",8.8,-8.2915,113.3323,1],["Sukorambi","Sukorambi","Tikus",13.33,-8.165,113.6673,1],["Sumbersari","Kranjingan","Tikus",4.0,-8.199,113.7145,1],["Tanggul","Darungan","Tikus",0.0,-8.1521,113.4851,1],["Rambipuji","Rambigundam","Tikus",0.0,-8.1957,113.6103,1],["Wuluhan","Dukuhdempok","Tikus",8.89,-8.316,113.5433,1],["Ajung","Klompangan","Tikus",12.22,-8.2296,113.66271,1],["Ajung","Ajung","Tikus",11.11,-8.2086,113.67669,1],["Jenggawah","Cangkring","Tikus",5.55,-8.27439,113.6655,1],["Jenggawah","Jenggawah","Tikus",12.22,-8.25947,113.69066,1],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,1],["Jombang","Jombang","WBC",0.0,-8.2588,113.3482,1],["Jombang","Wringinagung","WBC",11.11,-8.1906,113.4052,1],["Kencong","Cakru","WBC",0.0,-8.2907,113.3149,1],["Kencong","Paseban","WBC",6.67,-8.31063,113.33946,1],["Sumberbaru","Rowotengah","WBC",0.0,-8.2054,113.7123,1],["Sumberbaru","Yosorati","WBC",0.0,-8.083,113.2267,1],["Rambipuji","Rambigundam","WBC",0.0,-8.1975,113.6118,1],["Rambipuji","Rambipuji","WBC",3.33,-8.2177,113.6039,1],["Rambipuji","Rowotamtu","WBC",0.0,-8.2248,113.5909,1],["Tanggul","Klatakan","WBC",0.0,-8.2021,113.4819,1],["Tanggul","Selodakon","WBC",2.59,-8.1658,113.496,1],["Tanggul","Tanggul Wetan","WBC",0.0,-8.1848,113.4585,1],["Ledokombo","Sumberbulus","WBC",0.0,-8.1367,113.9014,1],["Ledokombo","Sumberlesung","WBC",0.0,-8.1536,113.8863,1],["Panti","Kemuningsari Lor","WBC",4.44,-8.1011,113.3623,1],["Sukorambi","Jubung","WBC",6.67,-8.2039,113.6356,1],["Jelbuk","Biting","WBC",0.0,-8.1232,113.7566,1],["Patrang","Patrang","WBC",0.0,-8.141,113.698,1],["Patrang","Banjarsengon","WBC",0.0,-8.1347,113.7244,1],["Patrang","Jumerto","WBC",0.0,-8.144,113.701,1],["Patrang","Bintoro","WBC",0.0,-8.136,113.679,1],["Kalisat","Sumberkalong","WBC",8.89,-8.0766,113.7949,1],["Kalisat","Ajung","WBC",0.0,-8.1247,113.8193,1],["Sukowono","Sumberdanti","WBC",0.0,-8.0484,113.8489,1],["Sukowono","Dawuhan Mangli","WBC",5.55,-8.052,113.8477,1],["Sukowono","Sukowono","WBC",0.0,-8.0621,113.8261,1],["Sukowono","Arjasa","WBC",0.0,-8.0725,113.8526,1],["Sukowono","Sukorejo","WBC",3.33,-8.0905,113.8224,1],["Sumberjambe","Cumedak","WBC",5.55,-8.1053,113.8863,1],["Silo","Sumberjati","WBC",8.51,-8.19521,113.87014,1],["Silo","Sempolan","WBC",3.33,-8.1946,113.8666,1],["Ledokombo","Sumberbulus","WBC",0.0,-8.1397,113.8866,1],["Ledokombo","Sumberbulus","WBC",0.0,-8.1354,113.8926,1],["Sumberbaru","Yosorati","WBC",0.0,-8.083,113.2267,1],["Balung","Karangduren","WBC",0.0,-8.2592,113.4947,1],["Jelbuk","Jelbuk","HPP",0.0,-8.456,113.4432,1],["Jelbuk","Sugerkidul","HPP",11.11,-8.456,113.4432,1],["Pakusari","Patemon","HPP",0.0,-8.1227,113.7687,1],["Ajung","Klompangan","HPP",0.0,-8.2366,113.6524,1],["Ajung","Mangaran","HPP",7.78,-8.2882,113.5924,1],["Ajung","Sukamakmur","HPP",6.67,-8.22875,113.6247,1],["Mumbulsari","Karangkedawung","HPP",10.0,-8.2337,113.759,1],["Kencong","Wonorejo","Lalat Daun",11.11,-8.3005,113.3782,1],["Gumukmas","Gumukmas","Lalat Daun",8.89,-8.3165,113.4039,1],["Sumberbaru","Rowotengah","Lalat Daun",7.78,-8.1489,113.4061,1],["Jelbuk","Sugerkidul","Anjing Tanah",0.0,-8.456,113.4432,1],["Sumbersari","Kranjingan","Hawar Pelepah",7.03,-8.20086,113.7259,1],["Sukorambi","Sukorambi","Blas",5.56,-8.1675,113.6654,2],["Bangsalsari","Tisnogambar","Blas",8.89,-8.2156,113.5147,2],["Jelbuk","Sukojember","Blas",5.56,-8.5428,113.5246,2],["Arjasa","Biting","Blas",0.0,-8.1232,113.7566,2],["Pakusari","Patemon","Blas",6.67,-8.1314,113.7456,2],["Tempurejo","Pondokrejo","Blas",10.0,-8.3491,113.6669,2],["Panti","Kemuning Lor","Blas",4.44,-8.101,113.3645,2],["Ambulu","Pontang","Blas",10.0,-8.35563,113.6397,2],["Ambulu","Karanganyar","Blas",8.89,-8.33047,113.6046,2],["Wuluhan","Kesilir","Blas",10.0,-8.3368,113.5888,2],["Kencong","Wonorejo","HDB",7.78,-8.3005,113.3782,2],["Sumberbaru","Sumberagung","HDB",8.15,-8.1787,113.3796,2],["Sumberbaru","Rowotengah","HDB",8.89,-8.1489,113.4061,2],["Sumberbaru","Karangbayat","HDB",7.78,-8.1017,113.406,2],["Umbulsari","Paleran","HDB",7.41,-8.2201,113.5058,2],["Umbulsari","Tanjungsari","HDB",5.19,-8.2678,113.4443,2],["Ambulu","Sumberejo","HDB",4.44,-8.4021,113.5917,2],["Bangsalsari","Langkap","HDB",7.78,-8.2113,113.5227,2],["Bangsalsari","Langkap","HDB",13.33,-8.2109,113.5233,2],["Bangsalsari","Tisnogambar","HDB",11.11,-8.1915,113.5691,2],["Semboro","Pondok Joyo","HDB",6.67,-8.1444,113.4257,2],["Tanggul","Selodakon","HDB",0.0,-8.1416,113.5241,2],["Tanggul","Tanggul Wetan","HDB",6.67,-8.181,113.463,2],["Mumbulsari","Suco","HDB",4.44,-8.2689,113.7441,2],["Mumbulsari","Kawangrejo","HDB",6.67,-8.2669,113.7063,2],["Pakusari","Bedadung","HDB",4.44,-8.1227,113.7687,2],["Ajung","Ajung","HDB",4.44,-8.21924,113.66765,2],["Sukorambi","Jubung","HDB",10.0,-8.3663,113.3814,2],["Jombang","Ngampelrejo","HDB",7.78,-8.2097,113.3725,2],["Silo","Garahan","HDB",7.4,-8.2128,113.91557,2],["Balung","Balung Kulon","HDB",4.44,-8.2916,113.5214,2],["Balung","Karangduren","HDB",5.56,-8.2713,113.4851,2],["Patrang","Baratan","HDB",8.89,-8.141,113.698,2],["Patrang","Slawu","HDB",10.0,-8.144,113.701,2],["Patrang","Jember Lor","HDB",8.89,-8.165,113.813,2],["Rambipuji","Rambipuji","HDB",8.89,-8.2182,113.6034,2],["Ajung","Wirowongso","PBP",10.0,-8.22469,113.69187,2],["Mumbulsari","Mumbulsari","PBP",11.11,-8.2488,113.7309,2],["Mumbulsari","Lampeji","PBP",8.89,-8.249,113.7618,2],["Mayang","Mayang","PBP",9.14,-8.1928,113.7836,2],["Kencong","Kraton","PBP",10.9,-8.2775,113.3516,2],["Gumukmas","Purwoasri","PBP",6.31,-8.2886,113.419,2],["Tanggul","Klatakan","PBP",1.14,-8.2009,113.4746,2],["Jenggawah","Kemuningsari","PBP",8.89,-8.29216,113.59248,2],["Jenggawah","Kertonegoro","PBP",7.78,-8.29724,113.60036,2],["Kaliwates","Kebon Agung","PBP",5.56,-8.1595,113.6733,2],["Jombang","Jombang","Tikus",6.25,-8.2588,113.3482,2],["Kencong","Cakru","Tikus",8.8,-8.2915,113.3323,2],["Sukorambi","Dukuh Mencek","Tikus",13.33,-8.1035,113.8524,2],["Sumbersari","Kranjingan","Tikus",4.0,-8.199,113.7145,2],["Tanggul","Klatakan","Tikus",8.9,-8.2037,113.4719,2],["Rambipuji","Nogosari","Tikus",10.0,-8.2394,113.5908,2],["Wuluhan","Dukuhdempok","Tikus",8.89,-8.316,113.5433,2],["Ajung","Klompangan","Tikus",12.22,-8.2296,113.66271,2],["Ajung","Ajung","Tikus",11.11,-8.2086,113.67669,2],["Jenggawah","Cangkring","Tikus",5.55,-8.27439,113.6655,2],["Jenggawah","Jenggawah","Tikus",12.22,-8.25947,113.69066,2],["Jenggawah","Sruni","Tikus",10.0,-8.3142,113.6651,2],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,2],["Panti","Suci","Tikus",11.11,-8.1343,113.6205,2],["Puger","Jambearum","Tikus",15.0,-8.2996,113.4946,2],["Puger","Kasiyan","Tikus",10.0,-8.3224,113.4576,2],["Puger","Bagon","Tikus",10.0,-8.2927,113.4793,2],["Kaliwates","Tegal Besar","Tikus",20.0,-8.1996,113.6828,2],["Gumukmas","Tembokrejo","Tikus",12.23,-8.2886,113.419,2],["Umbulsari","Tanjungsari","Tikus",10.29,-8.2804,113.4639,2],["Jombang","Jombang","WBC",0.0,-8.2588,113.3482,2],["Jombang","Wringinagung","WBC",11.11,-8.1906,113.4052,2],["Kencong","Cakru","WBC",0.0,-8.2907,113.3149,2],["Kencong","Paseban","WBC",6.67,-8.31063,113.33946,2],["Sumberbaru","Karangbayat","WBC",6.67,-8.0994,113.4209,2],["Rambipuji","Rambigundam","WBC",0.0,-8.1975,113.6118,2],["Rambipuji","Rowotamtu","WBC",0.0,-8.2248,113.5909,2],["Tanggul","Klatakan","WBC",0.0,-8.2021,113.4819,2],["Tanggul","Selodakon","WBC",0.0,-8.1658,113.496,2],["Tanggul","Tanggul Wetan","WBC",0.0,-8.1848,113.4585,2],["Semboro","Sidomekar","WBC",0.0,-8.2021,113.4576,2],["Panti","Kemuningsari Lor","WBC",4.44,-8.1011,113.3623,2],["Sukorambi","Jubung","WBC",6.67,-8.2039,113.6356,2],["Jelbuk","Sukojember","WBC",5.56,-8.5428,113.5246,2],["Jelbuk","Sukowiryo","WBC",11.11,-8.456,113.4432,2],["Kalisat","Sumberketempah","WBC",11.85,-8.11122,113.8189,2],["Kalisat","Kalisat","WBC",25.18,-8.11133,113.8112,2],["Sukowono","Sukorejo","WBC",8.89,-8.141,113.698,2],["Sukowono","Sumberwaru","WBC",0.0,-8.1347,113.7244,2],["Sukowono","Baletbaru","WBC",10.0,-8.144,113.701,2],["Sukowono","Sukosari","WBC",8.89,-8.165,113.813,2],["Sukowono","Mojogemi","WBC",0.0,-8.0642,113.7925,2],["Sukowono","Sumberwringin","WBC",10.0,-8.0749,113.8088,2],["Sukowono","Sukokerto","WBC",11.11,-8.0567,113.8144,2],["Sumberjambe","Cumedak","WBC",5.55,-8.1053,113.8863,2],["Sumberjambe","Rowoasri","WBC",0.0,-8.0719,113.9198,2],["Silo","Sumberjati","WBC",8.51,-8.19521,113.87014,2],["Silo","Sempolan","WBC",3.33,-8.1946,113.8666,2],["Sumberbaru","Yosorati","WBC",0.0,-8.083,113.2267,2],["Balung","Karangduren","WBC",0.0,-8.2592,113.4947,2],["Balung","Balung Lor","WBC",0.0,-8.2821,113.546,2],["Rambipuji","Kaliwining","WBC",0.0,-8.2257,113.6201,2],["Puger","Kasiyan Timur","WBC",0.0,-8.32,113.4866,2],["Ajung","Sukamakmur","WBC",7.78,-8.2499,113.6494,2],["Jenggawah","Jenggawah","WBC",5.55,-8.257,113.6759,2],["Kaliwates","Mangli","WBC",6.67,-8.1865,113.6444,2],["Jelbuk","Sugerkidul","HPP",11.11,-8.456,113.4432,2],["Ajung","Mangaran","HPP",0.0,-8.2882,113.5924,2],["Ajung","Sukamakmur","HPP",6.67,-8.22875,113.6247,2],["Mumbulsari","Karangkedawung","HPP",10.0,-8.2337,113.759,2],["Kencong","Wonorejo","Lalat Daun",11.11,-8.3005,113.3782,2],["Gumukmas","Gumukmas","Lalat Daun",8.89,-8.3165,113.4039,2],["Sumberbaru","Rowotengah","Lalat Daun",7.78,-8.1489,113.4061,2],["Sumbersari","Kranjingan","Hawar Pelepah",7.03,-8.20086,113.7259,2],["Tempurejo","Pondokrejo","Blas",10.0,-8.3491,113.6669,2],["Panti","Kemuning Lor","Blas",0.0,-8.101,113.3645,2],["Ambulu","Pontang","Blas",10.0,-8.35563,113.6397,2],["Ambulu","Karanganyar","Blas",8.89,-8.33047,113.6046,2],["Wuluhan","Kesilir","Blas",10.0,-8.3368,113.5888,2],["Puger","Wonosari","Blas",4.44,-8.32,113.4866,2],["Kencong","Wonorejo","HDB",7.78,-8.3005,113.3782,2],["Sumberbaru","Rowotengah","HDB",8.89,-8.1489,113.4061,2],["Sumberbaru","Karangbayat","HDB",7.78,-8.1017,113.406,2],["Umbulsari","Paleran","HDB",7.41,-8.2201,113.5058,2],["Umbulsari","Tanjungsari","HDB",4.81,-8.2678,113.4443,2],["Ambulu","Sumberejo","HDB",4.44,-8.4021,113.5917,2],["Bangsalsari","Langkap","HDB",13.33,-8.2109,113.5233,2],["Bangsalsari","Tisnogambar","HDB",11.11,-8.1915,113.5691,2],["Semboro","Pondok Joyo","HDB",6.67,-8.1444,113.4257,2],["Tanggul","Tanggul Wetan","HDB",7.04,-8.181,113.463,2],["Mumbulsari","Kawangrejo","HDB",6.67,-8.2669,113.7063,2],["Ajung","Ajung","HDB",8.89,-8.21924,113.66765,2],["Ajung","Wirowongso","HDB",5.55,-8.2233,113.6921,2],["Sukorambi","Jubung","HDB",10.0,-8.3663,113.3814,2],["Jombang","Ngampelrejo","HDB",7.78,-8.2097,113.3725,2],["Silo","Garahan","HDB",0.0,-8.2128,113.91557,2],["Balung","Curah lele","HDB",7.78,-8.232,113.5632,2],["Rambipuji","Rambipuji","HDB",8.89,-8.2182,113.6034,2],["Jenggawah","Jenggawah","HDB",5.55,-8.2537,113.6604,2],["Kaliwates","Mangli","HDB",7.78,-8.1865,113.6437,2],["Gumukmas","Kepanjen","HDB",6.67,-8.2037,113.228,2],["Mumbulsari","Mumbulsari","PBP",8.89,-8.2599,113.7156,2],["Tanggul","Klatakan","PBP",0.0,-8.2009,113.4746,2],["Kaliwates","Kebon Agung","PBP",5.56,-8.1595,113.6733,2],["Jombang","Jombang","Tikus",6.25,-8.2588,113.3482,2],["Kencong","Cakru","Tikus",8.8,-8.2915,113.3323,2],["Kencong","Wonorejo","Tikus",11.11,-8.297,113.775,2],["Sukorambi","Dukuh Mencek","Tikus",13.33,-8.1035,113.8524,2],["Sumbersari","Kranjingan","Tikus",4.0,-8.19908,113.71458,2],["Tanggul","Klatakan","Tikus",4.08,-8.2037,113.4719,2],["Rambipuji","Nogosari","Tikus",10.0,-8.2394,113.5908,2],["Wuluhan","Dukuhdempok","Tikus",8.89,-8.316,113.5433,2],["Jenggawah","Jenggawah","Tikus",12.22,-8.25947,113.69066,2],["Jenggawah","Sruni","Tikus",10.0,-8.3142,113.6651,2],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,2],["Panti","Suci","Tikus",11.11,-8.1343,113.6205,2],["Puger","Jambearum","Tikus",15.0,-8.2996,113.4946,2],["Puger","Kasiyan","Tikus",10.0,-8.3224,113.4576,2],["Puger","Bagon","Tikus",10.0,-8.2927,113.4793,2],["Kaliwates","Tegal Besar","Tikus",20.0,-8.1996,113.6828,2],["Gumukmas","Tembokrejo","Tikus",12.23,-8.2886,113.419,2],["Gumukmas","Purwoasri","Tikus",7.78,-8.2804,113.4158,2],["Umbulsari","Tanjungsari","Tikus",5.05,-8.2804,113.4639,2],["Sumberbaru","Karangbayat","Tikus",7.78,-8.107,113.4209,2],["Jombang","Wringinagung","WBC",0.0,-8.1906,113.4052,2],["Jombang","Padomasan","WBC",7.78,-8.1344,113.2055,2],["Kencong","Cakru","WBC",13.33,-8.2877,113.3352,2],["Kencong","Paseban","WBC",6.67,-8.31063,113.33946,2],["Sumberbaru","Karangbayat","WBC",6.67,-8.0994,113.4209,2],["Rambipuji","Rowotamtu","WBC",0.0,-8.2273,113.5816,2],["Tanggul","Selodakon","WBC",0.0,-8.1658,113.496,2],["Tanggul","Tanggul Wetan","WBC",0.0,-8.1848,113.4585,2],["Semboro","Sidomekar","WBC",0.0,-8.2021,113.4576,2],["Sukorambi","Jubung","WBC",6.67,-8.2039,113.6356,2],["Jelbuk","Sukojember","WBC",5.56,-8.5428,113.5246,2],["Jelbuk","Sukowiryo","WBC",11.11,-8.456,113.4432,2],["Kalisat","Sumberketempah","WBC",11.85,-8.11122,113.8189,2],["Kalisat","Kalisat","WBC",25.18,-8.11133,113.8112,2],["Sukowono","Sumberwaru","WBC",0.0,-8.1347,113.7244,2],["Sukowono","Baletbaru","WBC",10.0,-8.144,113.701,2],["Sukowono","Sukosari","WBC",8.89,-8.165,113.813,2],["Sukowono","Mojogemi","WBC",0.0,-8.0642,113.7925,2],["Sukowono","Sumberwringin","WBC",10.0,-8.0749,113.8088,2],["Sukowono","Sukokerto","WBC",11.11,-8.0567,113.8144,2],["Sumberjambe","Rowoasri","WBC",0.0,-8.0719,113.9198,2],["Silo","Sumberjati","WBC",8.51,-8.19521,113.87014,2],["Balung","Balung Lor","WBC",0.0,-8.2821,113.546,2],["Rambipuji","Kaliwining","WBC",0.0,-8.2257,113.6201,2],["Puger","Kasiyan Timur","WBC",0.0,-8.32,113.4866,2],["Ajung","Sukamakmur","WBC",7.78,-8.2499,113.6494,2],["Jenggawah","Jenggawah","WBC",5.55,-8.257,113.6759,2],["Kaliwates","Mangli","WBC",6.67,-8.1865,113.6444,2],["Bangsalsari","Bangsalsari","WBC",8.89,-8.1247,113.3144,2],["Patrang","Bintoro","WBC",5.56,-8.1329,113.1329,2],["Ledokombo","Suren","WBC",6.67,-8.15789,113.8606,2],["Semboro","Sidomulyo","HPP",5.56,-8.1551,113.4303,2],["Kencong","Wonorejo","Lalat Daun",11.11,-8.3005,113.3782,2],["Gumukmas","Gumukmas","Lalat Daun",8.89,-8.3165,113.4039,2],["Sumberbaru","Rowotengah","Lalat Daun",7.78,-8.1489,113.4061,2],["Tempurejo","Sidodadi","BLS",6.67,-8.3463,113.6659,2],["Tempurejo","Pondokrejo","Blas",10.0,-8.3491,113.6669,3],["Ambulu","Pontang","Blas",10.0,-8.35563,113.6397,3],["Ambulu","Karanganyar","Blas",8.89,-8.33047,113.6046,3],["Wuluhan","Kesilir","Blas",10.0,-8.3368,113.5888,3],["Puger","Wonosari","Blas",4.44,-8.32,113.4866,3],["Pakusari","Patemon","Blas",4.44,-8.084,113.7586,3],["Sukowono","Pocangan","Blas",4.44,-8.1098,113.7737,3],["Sumberjambe","Sumberjambe","Blas",3.33,-8.1098,113.7737,3],["Sumberjambe","Sumberpakem","Blas",6.67,-8.0593,113.8742,3],["Sumberbaru","Karangbayat","HDB",0.0,-8.1017,113.406,3],["Umbulsari","Paleran","HDB",0.0,-8.2201,113.5058,3],["Umbulsari","Tanjungsari","HDB",5.19,-8.2678,113.4443,3],["Ambulu","Sumberejo","HDB",4.44,-8.4021,113.5917,3],["Bangsalsari","Tisnogambar","HDB",11.11,-8.1915,113.5691,3],["Semboro","Pondok Joyo","HDB",6.3,-8.1444,113.4257,3],["Tanggul","Tanggul Wetan","HDB",7.04,-8.181,113.463,3],["Mumbulsari","Kawangrejo","HDB",6.67,-8.2669,113.7063,3],["Ajung","Ajung","HDB",8.89,-8.21924,113.66765,3],["Ajung","Wirowongso","HDB",5.55,-8.2233,113.6921,3],["Ajung","Klompangan","HDB",6.67,-8.2361,113.6725,3],["Sukorambi","Jubung","HDB",13.33,-8.3663,113.3814,3],["Balung","Curah lele","HDB",7.78,-8.232,113.5632,3],["Jenggawah","Jenggawah","HDB",5.55,-8.2537,113.6604,3],["Kaliwates","Mangli","HDB",7.78,-8.1865,113.6437,3],["Kaliwates","Kaliwates","HDB",6.67,-8.1907,113.6727,3],["Gumukmas","Kepanjen","HDB",6.67,-8.2037,113.228,3],["Puger","Puger Wetan","HDB",10.0,-8.3595,113.4867,3],["Puger","Grenden","HDB",8.89,-8.336,113.4884,3],["Puger","Jambearum","HDB",4.44,-8.3084,113.4852,3],["Mayang","Mayang","HDB",8.51,-8.18891,113.77438,3],["Ledokombo","Sumberbulus","HDB",8.14,-8.12921,113.88717,3],["Kalisat","Patempuran","HDB",11.11,-8.12078,113.79402,3],["Arjasa","Darsono","HDB",8.89,-8.456,113.4432,3],["Arjasa","Kemuninglor","HDB",7.78,-8.1192,113.7179,3],["Pakusari","Sumberpinang","HDB",7.78,-8.051,113.851,3],["Sukowono","Sukowono","HDB",6.67,-8.05631,113.82823,3],["Mumbulsari","Mumbulsari","PBP",8.89,-8.2599,113.7156,3],["Mumbulsari","Suco","PBP",11.11,-8.2858,113.741,3],["Kencong","Cakru","Tikus",0.0,-8.2915,113.3323,3],["Kencong","Wonorejo","Tikus",11.11,-8.297,113.775,3],["Sukorambi","Dukuh Mencek","Tikus",13.33,-8.1035,113.8524,3],["Sumbersari","Kranjingan","Tikus",4.0,-8.19908,113.71458,3],["Tanggul","Klatakan","Tikus",0.0,-8.2037,113.4719,3],["Wuluhan","Dukuhdempok","Tikus",8.89,-8.316,113.5433,3],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,3],["Panti","Suci","Tikus",11.11,-8.1343,113.6205,3],["Panti","Panti","Tikus",12.22,-8.1478,113.6202,3],["Puger","Kasian Timur","Tikus",10.0,-8.3034,113.49852,3],["Kaliwates","Tegal Besar","Tikus",20.0,-8.1996,113.6828,3],["Gumukmas","Tembokrejo","Tikus",0.0,-8.2886,113.419,3],["Gumukmas","Purwoasri","Tikus",7.78,-8.2804,113.4158,3],["Umbulsari","Tanjungsari","Tikus",0.0,-8.2804,113.4639,3],["Sumberbaru","Karangbayat","Tikus",7.78,-8.107,113.4209,3],["Kaliwates","Mangli","Tikus",10.0,-8.1862,113.6448,3],["Kaliwates","Sempursari","Tikus",15.0,-8.1823,113.6591,3],["Jombang","Padomasan","WBC",0.0,-8.1344,113.2055,3],["Kencong","Cakru","WBC",13.33,-8.2877,113.3352,3],["Kencong","Kencong","WBC",15.56,-8.2631,113.3522,3],["Sumberbaru","Karangbayat","WBC",0.0,-8.0994,113.4209,3],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,3],["Rambipuji","Rowotamtu","WBC",2.22,-8.2215,113.5903,3],["Tanggul","Tanggul Wetan","WBC",0.0,-8.1848,113.4585,3],["Tanggul","Patemon","WBC",0.0,-8.1509,113.455,3],["Semboro","Sidomekar","WBC",0.0,-8.2021,113.4576,3],["Jelbuk","Jelbuk","WBC",0.0,-8.07795,113.76433,3],["Kalisat","Sumberketempah","WBC",11.85,-8.11122,113.8189,3],["Kalisat","Kalisat","WBC",25.18,-8.11133,113.8112,3],["Sukowono","Sumberwaru","WBC",5.56,-8.0623,113.8261,3],["Sukowono","Sumberdanti","WBC",0.0,-8.37,113.5042,3],["Sukowono","Sukosari","WBC",0.0,-8.165,113.813,3],["Sukowono","Mojogemi","WBC",0.0,-8.0642,113.7925,3],["Sumberjambe","Cumedak","WBC",0.0,-8.1068,113.8859,3],["Balung","Gumelar","WBC",2.22,-8.2574,113.5512,3],["Rambipuji","Rowotamtu","WBC",2.22,-8.2215,113.5903,3],["Rambipuji","Nogosari","WBC",5.55,-8.263,113.593,3],["Rambipuji","Curah malang","WBC",6.67,-8.2456,113.5754,3],["Jenggawah","Kemuningsari Kidul","WBC",3.33,-8.2921,113.5923,3],["Bangsalsari","Bangsalsari","WBC",8.89,-8.1247,113.3144,3],["Patrang","Bintoro","WBC",5.56,-8.1329,113.1329,3],["Pakusari","Bedadung","WBC",0.0,-8.1242,113.765,3],["Ledokombo","Suren","WBC",6.67,-8.15789,113.8606,3],["Ledokombo","Sumberlesung","WBC",10.0,-8.14209,113.87597,3],["Ambulu","Pontang","WBC",13.33,-8.3598,113.6413,3],["Umbulsari","Tanjungsari","WBC",0.0,-8.271,113.4545,3],["Arjasa","Kamal","WBC",0.0,-8.09901,113.75127,3],["Semboro","Sidomulyo","HPP",0.0,-8.1551,113.4303,3],["Tempurejo","Curahnongko","Blas",8.89,-8.4041,113.7229,3],["Puger","Wonosari","Blas",4.44,-8.32,113.4866,3],["Pakusari","Patemon","Blas",4.44,-8.084,113.7586,3],["Sukowono","Pocangan","Blas",4.44,-8.1098,113.7737,3],["Sumberjambe","Sumberjambe","Blas",3.33,-8.1098,113.7737,3],["Sumberjambe","Sumberpakem","Blas",6.67,-8.0593,113.8742,3],["Umbulsari","Tanjungsari","HDB",5.19,-8.2678,113.4443,3],["Semboro","Pondok Joyo","HDB",6.3,-8.1444,113.4257,3],["Tanggul","Tanggul Wetan","HDB",7.04,-8.181,113.463,3],["Ajung","Ajung","HDB",5.55,-8.21924,113.66765,3],["Ajung","Klompangan","HDB",6.67,-8.2361,113.6725,3],["Sukorambi","Jubung","HDB",13.33,-8.3663,113.3814,3],["Jenggawah","Cangkring","HDB",5.55,-8.2914,113.6676,3],["Kaliwates","Mangli","HDB",8.89,-8.1866,113.6433,3],["Kaliwates","Kaliwates","HDB",6.67,-8.1907,113.6727,3],["Puger","Puger Wetan","HDB",10.0,-8.3595,113.4867,3],["Puger","Grenden","HDB",8.89,-8.336,113.4884,3],["Puger","Jambearum","HDB",4.44,-8.3084,113.4852,3],["Mayang","Mayang","HDB",8.51,-8.18891,113.77438,3],["Ledokombo","Sumberbulus","HDB",8.14,-8.12921,113.88717,3],["Kalisat","Patempuran","HDB",11.11,-8.12078,113.79402,3],["Arjasa","Darsono","HDB",8.89,-8.456,113.4432,3],["Arjasa","Kemuninglor","HDB",7.78,-8.1192,113.7179,3],["Pakusari","Sumberpinang","HDB",7.78,-8.051,113.851,3],["Sukowono","Sukowono","HDB",6.67,-8.05631,113.82823,3],["Ambulu","Pontang","HDB",13.33,-8.3556,113.6397,3],["Tempurejo","Sidodadi","HDB",6.67,-8.3463,113.6659,3],["Mumbulsari","Mumbulsari","PBP",8.89,-8.2599,113.7156,3],["Mumbulsari","Suco","PBP",11.11,-8.2858,113.741,3],["Kencong","Wonorejo","Tikus",11.11,-8.297,113.775,3],["Sumbersari","Kranjingan","Tikus",4.0,-8.19908,113.71458,3],["Sumbersari","Kranjingan","Tikus",4.68,-8.209003,113.713026,3],["Tanggul","Klatakan","Tikus",0.0,-8.2037,113.4719,3],["Panti","Panti","Tikus",12.22,-8.1478,113.6202,3],["Puger","Kasian Timur","Tikus",10.0,-8.3034,113.49852,3],["Gumukmas","Purwoasri","Tikus",7.78,-8.2804,113.4158,3],["Umbulsari","Tanjungsari","Tikus",0.0,-8.2804,113.4639,3],["Sumberbaru","Karangbayat","Tikus",7.78,-8.107,113.4209,3],["Kaliwates","Mangli","Tikus",10.0,-8.1862,113.6448,3],["Kaliwates","Sempursari","Tikus",15.0,-8.1823,113.6591,3],["Jombang","Padomasan","WBC",0.0,-8.1344,113.2055,3],["Kencong","Cakru","WBC",13.33,-8.2877,113.3352,3],["Kencong","Kencong","WBC",15.56,-8.2631,113.3522,3],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,3],["Rambipuji","Rowotamtu","WBC",2.22,-8.2215,113.5903,3],["Tanggul","Patemon","WBC",0.0,-8.1509,113.455,3],["Jelbuk","Jelbuk","WBC",0.0,-8.07795,113.76433,3],["Kalisat","Kalisat","WBC",25.18,-8.11133,113.8112,3],["Kalisat","Sumberkalong","WBC",6.67,-8.08914,113.78603,3],["Sukowono","Sumberwaru","WBC",5.56,-8.0623,113.8261,3],["Sukowono","Sumberdanti","WBC",0.0,-8.37,113.5042,3],["Sumberjambe","Cumedak","WBC",0.0,-8.1068,113.8859,3],["Balung","Gumelar","WBC",2.22,-8.2574,113.5512,3],["Balung","Gumelar","WBC",3.33,-8.2501,113.5539,3],["Balung","Balung Lor","WBC",4.44,-8.2747,113.5306,3],["Rambipuji","Rowotamtu","WBC",2.22,-8.2215,113.5903,3],["Rambipuji","Nogosari","WBC",5.55,-8.263,113.593,3],["Rambipuji","Curah malang","WBC",6.67,-8.2456,113.5754,3],["Jenggawah","Kemuningsari Kidul","WBC",3.33,-8.2921,113.5923,3],["Bangsalsari","Bangsalsari","WBC",8.89,-8.1247,113.3144,3],["Patrang","Bintoro","WBC",5.56,-8.1329,113.1329,3],["Pakusari","Bedadung","WBC",0.0,-8.1242,113.765,3],["Ledokombo","Suren","WBC",6.67,-8.15789,113.8606,3],["Ledokombo","Sumberlesung","WBC",10.0,-8.14209,113.87597,3],["Ambulu","Pontang","WBC",13.33,-8.3598,113.6413,3],["Ambulu","Karanganyar","WBC",10.0,-8.33047,113.60462,3],["Umbulsari","Tanjungsari","WBC",0.0,-8.271,113.4545,3],["Arjasa","Kamal","WBC",0.0,-8.09901,113.75127,3],["Puger","Grenden","WBC",5.55,-8.3454,113.4549,3],["Wuluhan","Ampel","WBC",10.0,-8.3683,113.5267,3],["Tempurejo","Curahnongko","Blas",8.89,-8.4041,113.7229,4],["Jelbuk","Sucopangepok","Blas",4.44,-8.051,113.851,4],["Pakusari","Patemon","Blas",4.44,-8.084,113.7586,4],["Sukowono","Pocangan","Blas",4.44,-8.1098,113.7737,4],["Sumberjambe","Sumberjambe","Blas",3.33,-8.1098,113.7737,4],["Sumberjambe","Sumberpakem","Blas",6.67,-8.0593,113.8742,4],["Sumberjambe","Pleneyan","Blas",7.78,-8.0593,113.8742,4],["Panti","Kemuning Lor","Blas",5.56,-8.101,113.35645,4],["Semboro","Sidomekar","Blas",4.44,-8.2119,113.457,4],["Umbulsari","Tanjungsari","HDB",0.0,-8.2678,113.4443,4],["Umbulsari","Tanjungsari","HDB",5.56,-8.2662,113.4427,4],["Semboro","Pondok Joyo","HDB",5.93,-8.1643,113.4219,4],["Tanggul","Tanggul Wetan","HDB",0.0,-8.181,113.463,4],["Tanggul","Klatakan","HDB",5.56,-8.2068,113.483,4],["Ajung","Ajung","HDB",5.55,-8.21924,113.66765,4],["Jenggawah","Cangkring","HDB",5.55,-8.2914,113.6676,4],["Kaliwates","Mangli","HDB",8.89,-8.1866,113.6433,4],["Kaliwates","Kaliwates","HDB",6.67,-8.1907,113.6727,4],["Kaliwates","Kebon Agung","HDB",4.44,-8.1631,113.6765,4],["Puger","Puger Wetan","HDB",6.67,-8.3664,113.4855,4],["Puger","Jambearum","HDB",8.89,-8.3035,113.507,4],["Mayang","Mayang","HDB",8.51,-8.18891,113.77438,4],["Ledokombo","Sumberbulus","HDB",8.14,-8.12921,113.88717,4],["Arjasa","Darsono","HDB",8.89,-8.456,113.4432,4],["Arjasa","Kemuninglor","HDB",7.78,-8.1192,113.7179,4],["Arjasa","Arjasa","HDB",5.56,-8.09901,113.75127,4],["Sukowono","Sukowono","HDB",6.67,-8.05631,113.82823,4],["Sukowono","Sukokerto","HDB",8.89,-8.0623,113.8261,4],["Sukowono","Dawuhanmangli","HDB",5.56,-8.1098,113.7737,4],["Ambulu","Pontang","HDB",13.33,-8.3556,113.6397,4],["Tempurejo","Sidodadi","HDB",6.67,-8.3463,113.6659,4],["Sumberbaru","Sumberagung","HDB",6.67,-8.1787,113.3789,4],["Mumbulsari","Kawangrejo","HDB",10.0,-8.26669,113.706343,4],["Rambipuji","Kaliwining","HDB",6.67,-8.2259,113.6199,4],["Rambipuji","Pecoro","HDB",5.55,-8.2029,113.595,4],["Jombang","Ngampelrejo","PBP",11.11,-8.2102,113.3722,4],["Jombang","Kencong","PBP",12.22,-8.2796,113.3586,4],["Gumukmas","Bagorejo","PBP",6.67,-8.3142,113.441,4],["Ajung","Wirowongso","PBP",5.8,-8.2238,113.7002,4],["Jelbuk","Sukojember","PBP",2.37,-8.07795,113.76433,4],["Sukowono","Mojogemi","PBP",2.65,-8.37,113.5042,4],["Kencong","Wonorejo","Tikus",11.11,-8.297,113.775,4],["Sumbersari","Kranjingan","Tikus",4.0,-8.19908,113.71458,4],["Sumbersari","Kranjingan","Tikus",4.68,-8.209003,113.713026,4],["Tanggul","Darungan","Tikus",26.7,-8.1527,113.4845,4],["Panti","Panti","Tikus",0.0,-8.1478,113.6202,4],["Sumberbaru","Karangbayat","Tikus",7.78,-8.107,113.4209,4],["Kaliwates","Mangli","Tikus",10.0,-8.1862,113.6448,4],["Jombang","Wringinagung","Tikus",7.78,-8.1103,113.2424,4],["Rambipuji","Rambigundam","Tikus",10.0,-8.195,113.6054,4],["Jenggawah","Jenggawah","Tikus",10.0,-8.2611,113.6588,4],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,4],["Jombang","Padomasan","WBC",0.0,-8.1344,113.2055,4],["Kencong","Kencong","WBC",15.56,-8.2631,113.3522,4],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,4],["Tanggul","Patemon","WBC",0.0,-8.1509,113.455,4],["Kalisat","Kalisat","WBC",2.96,-8.11133,113.8112,4],["Kalisat","Sumberkalong","WBC",6.67,-8.08914,113.78603,4],["Kalisat","Gumuksari","WBC",13.3,-8.1268,113.78271,4],["Sukowono","Sumberdanti","WBC",0.0,-8.37,113.5042,4],["Sukowono","Baletbaru","WBC",0.0,-8.05631,113.82823,4],["Sumberjambe","Cumedak","WBC",0.0,-8.1068,113.8859,4],["Sumberjambe","Gunungmalang","WBC",5.56,-8.068,113.8979,4],["Balung","Gumelar","WBC",3.33,-8.2501,113.5539,4],["Balung","Balung Lor","WBC",4.44,-8.2747,113.5306,4],["Balung","Balung Lor","WBC",0.0,-8.2642,113.544,4],["Balung","Curah Lele","WBC",2.22,-8.2464,113.5338,4],["Rambipuji","Rowotamtu","WBC",5.55,-8.237,113.5737,4],["Rambipuji","Gugut","WBC",3.33,-8.1837,113.6099,4],["Jenggawah","Kertonegoro","WBC",2.22,-8.2985,113.6072,4],["Pakusari","Bedadung","WBC",0.0,-8.1242,113.765,4],["Ledokombo","Sumberlesung","WBC",10.0,-8.14209,113.87597,4],["Ambulu","Pontang","WBC",13.33,-8.3598,113.6413,4],["Umbulsari","Tanjungsari","WBC",0.0,-8.271,113.4545,4],["Arjasa","Biting","WBC",5.56,-8.1192,113.7179,4],["Puger","Grenden","WBC",5.55,-8.3454,113.4549,4],["Wuluhan","Ampel","WBC",10.0,-8.3683,113.5267,4],["Bangsalsari","Langkap","WBC",5.56,-8.2109,113.5233,4],["Kaliwates","Mangli","WBC",2.22,-8.1852,113.6454,4],["Ajung","Pancakarya","WBC",5.55,-8.2226,113.6434,4],["Silo","Sumberjati","WBC",5.18,-8.19369,113.87511,4],["Arjasa","Candijati","HPP",11.11,-8.456,113.4432,4],["Sumberjambe","Gunungmalang","Tungro",11.11,-8.068,113.8979,4],["Tempurejo","Curahnongko","Blas",8.89,-8.4041,113.7229,4],["Jelbuk","Sucopangepok","Blas",0.0,-8.051,113.851,4],["Sumberjambe","Pleneyan","Blas",7.78,-8.0593,113.8742,4],["Panti","Kemuning Lor","Blas",5.56,-8.101,113.35645,4],["Semboro","Sidomekar","Blas",4.81,-8.2119,113.457,4],["Umbulsari","Tanjungsari","HDB",6.67,-8.2662,113.4427,4],["Semboro","Pondok Joyo","HDB",5.56,-8.1643,113.4219,4],["Semboro","Rejoagung","HDB",5.93,-8.2015,113.4108,4],["Tanggul","Klatakan","HDB",4.81,-8.2068,113.483,4],["Kaliwates","Kaliwates","HDB",4.44,-8.19,113.6715,4],["Kaliwates","Kebon Agung","HDB",4.44,-8.1631,113.6765,4],["Kaliwates","Sempusari","HDB",3.33,-8.1826,113.6592,4],["Puger","Puger Wetan","HDB",6.67,-8.3664,113.4855,4],["Puger","Jambearum","HDB",8.89,-8.3035,113.507,4],["Arjasa","Arjasa","HDB",5.56,-8.09901,113.75127,4],["Sukowono","Sukowono","HDB",6.67,-8.05631,113.82823,4],["Sukowono","Sukokerto","HDB",8.89,-8.0623,113.8261,4],["Sukowono","Dawuhanmangli","HDB",5.56,-8.1098,113.7737,4],["Tempurejo","Sidodadi","HDB",6.67,-8.3463,113.6659,4],["Sumberbaru","Sumberagung","HDB",6.67,-8.1787,113.3789,4],["Mumbulsari","Kawangrejo","HDB",10.0,-8.26669,113.706343,4],["Rambipuji","Kaliwining","HDB",6.67,-8.2259,113.6199,4],["Rambipuji","Pecoro","HDB",5.55,-8.2029,113.595,4],["Ajung","Mangaran","HDB",3.33,-8.27,113.62323,4],["Sukorambi","Sukorambi","HDB",6.67,-8.1547,113.3144,4],["Bangsalsari","Bangsalsari","HDB",5.56,-8.1247,113.3144,4],["Jombang","Ngampelrejo","PBP",11.11,-8.2102,113.3722,4],["Kencong","Kencong","PBP",12.22,-8.2796,113.3586,4],["Gumukmas","Bagorejo","PBP",6.67,-8.3142,113.441,4],["Ajung","Wirowongso","PBP",5.8,-8.2238,113.7002,4],["Jelbuk","Sukojember","PBP",0.0,-8.07795,113.76433,4],["Sukowono","Mojogemi","PBP",0.0,-8.37,113.5042,4],["Sumbersari","Kranjingan","Tikus",4.68,-8.209003,113.713026,4],["Tanggul","Darungan","Tikus",15.26,-8.1527,113.4845,4],["Kaliwates","Mangli","Tikus",10.0,-8.1862,113.6448,4],["Jombang","Wringinagung","Tikus",7.78,-8.1103,113.2424,4],["Rambipuji","Rambigundam","Tikus",10.0,-8.195,113.6054,4],["Jenggawah","Jenggawah","Tikus",10.0,-8.2611,113.6588,4],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,4],["Tempurejo","Tempurejo","Tikus",10.0,-8.30769,113.67685,4],["Gumukmas","Kepanjen","Tikus",7.78,-8.3329,113.3735,4],["Jombang","Padomasan","WBC",0.0,-8.1344,113.2055,4],["Jombang","Padomasan","WBC",6.67,-8.2192,113.3522,4],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,4],["Tanggul","Patemon","WBC",0.0,-8.1509,113.455,4],["Kalisat","Kalisat","WBC",2.96,-8.11133,113.8112,4],["Kalisat","Sumberkalong","WBC",6.67,-8.08914,113.78603,4],["Kalisat","Gumuksari","WBC",13.3,-8.1268,113.78271,4],["Kalisat","Sebanen","WBC",2.96,-8.10014,113.8181,4],["Sukowono","Baletbaru","WBC",0.0,-8.05631,113.82823,4],["Sumberjambe","Gunungmalang","WBC",5.56,-8.068,113.8979,4],["Balung","Balung Lor","WBC",0.0,-8.2642,113.544,4],["Balung","Curah Lele","WBC",2.22,-8.2464,113.5338,4],["Rambipuji","Rowotamtu","WBC",5.55,-8.237,113.5737,4],["Rambipuji","Gugut","WBC",3.33,-8.1837,113.6099,4],["Jenggawah","Kemuningsari Kidul","WBC",4.44,-8.2847,113.6068,4],["Jenggawah","Kertonegoro","WBC",2.22,-8.2985,113.6072,4],["Pakusari","Pakusari","WBC",0.0,-8.1242,113.765,4],["Pakusari","Kertosari","WBC",0.0,-8.084,113.7586,4],["Pakusari","Sumberpinang","WBC",0.0,-8.051,113.851,4],["Ledokombo","Suren","WBC",4.44,-8.15938,113.84423,4],["Arjasa","Biting","WBC",0.0,-8.1192,113.7179,4],["Bangsalsari","Langkap","WBC",5.56,-8.2109,113.5233,4],["Kaliwates","Mangli","WBC",2.22,-8.1852,113.6454,4],["Ajung","Pancakarya","WBC",5.55,-8.2226,113.6434,4],["Silo","Sumberjati","WBC",5.18,-8.19369,113.87511,4],["Arjasa","Candijati","HPP",0.0,-8.456,113.4432,4],["Sumberjambe","Gunungmalang","Tungro",11.11,-8.068,113.8979,4],["Tempurejo","Curahnongko","Blas",8.89,-8.4041,113.7229,5],["Jelbuk","Sucopangepok","Blas",0.0,-8.051,113.851,5],["Jelbuk","Sukowiryo","Blas",5.56,-8.523,113.4622,5],["Sumberjambe","Pleneyan","Blas",7.78,-8.0593,113.8742,5],["Semboro","Sidomekar","Blas",4.44,-8.2119,113.457,5],["Umbulsari","Tanjungsari","HDB",7.04,-8.2662,113.4427,5],["Semboro","Pondok Joyo","HDB",5.93,-8.1643,113.4219,5],["Semboro","Rejoagung","HDB",5.56,-8.2015,113.4108,5],["Tanggul","Klatakan","HDB",5.19,-8.2068,113.483,5],["Kaliwates","Kaliwates","HDB",4.44,-8.19,113.6715,5],["Kaliwates","Kebon Agung","HDB",5.56,-8.1456,113.67,5],["Kaliwates","Sempusari","HDB",3.33,-8.1826,113.6592,5],["Arjasa","Arjasa","HDB",5.56,-8.09901,113.75127,5],["Jelbuk","Jelbuk","HDB",7.78,-8.07795,113.76433,5],["Sukowono","Sukokerto","HDB",8.89,-8.0623,113.8261,5],["Sumberbaru","Sumberagung","HDB",6.67,-8.1787,113.3789,5],["Mumbulsari","Kawangrejo","HDB",10.0,-8.26669,113.706343,5],["Ajung","Mangaran","HDB",3.33,-8.27,113.6323,5],["Sukorambi","Sukorambi","HDB",6.67,-8.1547,113.3144,5],["Bangsalsari","Bangsalsari","HDB",5.56,-8.1247,113.3144,5],["Pakusari","Bedadung","HDB",6.67,-8.1242,113.765,5],["Pakusari","Jatian","HDB",8.89,-8.051,113.851,5],["Sumberjambe","Randuagung","HDB",3.33,-8.068,113.8979,5],["Sumberjambe","Jambearum","HDB",5.56,-8.1068,113.8859,5],["Rambipuji","Gugut","HDB",5.55,-8.181,113.6053,5],["Rambipuji","Rambigundam","HDB",4.44,-8.1961,113.625,5],["Jombang","Ngampelrejo","PBP",11.11,-8.2102,113.3722,5],["Kencong","Kencong","PBP",12.22,-8.2796,113.3586,5],["Gumukmas","Bagorejo","PBP",6.67,-8.3142,113.441,5],["Jelbuk","Sukojember","PBP",0.0,-8.07795,113.76433,5],["Sukowono","Mojogemi","PBP",0.0,-8.37,113.5042,5],["Umbulsari","Paleran","PBP",5.42,-8.2168,113.4868,5],["Sumbersari","Kranjingan","Tikus",4.68,-8.209003,113.713026,5],["Sumbersari","Kranjingan","Tikus",26.14,-8.20748,113.7187,5],["Tanggul","Darungan","Tikus",7.54,-8.1527,113.4845,5],["Kaliwates","Mangli","Tikus",10.0,-8.1862,113.6448,5],["Jombang","Wringinagung","Tikus",7.78,-8.1103,113.2424,5],["Jenggawah","Jenggawah","Tikus",10.0,-8.2611,113.6588,5],["Jenggawah","Cangkring","Tikus",10.0,-8.284,113.6776,5],["Jenggawah","Jenggawah","Tikus",10.0,-8.2558,113.6585,5],["Jenggawah","wonojati","Tikus",10.0,-8.3043,113.6601,5],["Mayang","Mrawan","Tikus",4.97,-8.19015,113.7671,5],["Mayang","Mrawan","Tikus",4.0,-8.20291,113.76225,5],["Tempurejo","Tempurejo","Tikus",10.0,-8.30769,113.67685,5],["Tempurejo","Tempurejo","Tikus",12.62,-8.30766,113.67687,5],["Gumukmas","Kepanjen","Tikus",7.78,-8.3329,113.3735,5],["Gumukmas","Mayangan","Tikus",11.11,-8.3734,113.3887,5],["Kencong","Cakru","Tikus",7.78,-8.2875,113.3887,5],["Sumberbaru","Karangbayat","Tikus",6.67,-8.1017,113.406,5],["Bangsalsari","Bangsalsari","Tikus",6.67,-8.1249,113.3148,5],["Sukowono","Dawuhanmangli","Tikus",0.0,-8.0623,113.8261,5],["Jombang","Padomasan","WBC",6.67,-8.2192,113.3522,5],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,5],["Kalisat","Kalisat","WBC",2.96,-8.11133,113.8112,5],["Kalisat","Gumuksari","WBC",13.3,-8.1268,113.78271,5],["Kalisat","Sebanen","WBC",2.96,-8.10014,113.8181,5],["Sukowono","Baletbaru","WBC",0.0,-8.05631,113.82823,5],["Sukowono","Sumberwaru","WBC",7.78,-8.05631,113.82823,5],["Sukowono","Sukokerto","WBC",5.56,-8.0623,113.8261,5],["Sukowono","Sumberdanti","WBC",0.0,-8.37,113.5042,5],["Sumberjambe","Gunungmalang","WBC",5.56,-8.068,113.8979,5],["Sumberjambe","Plereyan","WBC",4.44,-8.0593,113.8742,5],["Pakusari","Pakusari","WBC",0.0,-8.1242,113.765,5],["Pakusari","Kertosari","WBC",0.0,-8.084,113.7586,5],["Pakusari","Sumberpinang","WBC",0.0,-8.051,113.851,5],["Pakusari","Subo","WBC",0.0,-8.084,113.7586,5],["Ledokombo","Suren","WBC",2.96,-8.15938,113.84423,5],["Arjasa","Biting","WBC",0.0,-8.1192,113.7179,5],["Arjasa","Kamal","WBC",0.0,-8.09901,113.75127,5],["Bangsalsari","Langkap","WBC",5.56,-8.2109,113.5233,5],["Silo","Sumberjati","WBC",5.18,-8.19369,113.87511,5],["Semboro","Semboro","WBC",3.7,-8.1238,113.2557,5],["Semboro","Pondok Joyo","WBC",0.0,-8.1426,113.4243,5],["Umbulsari","Tegalwangi","WBC",4.81,-8.2562,113.4661,5],["Arjasa","Candijati","HPP",0.0,-8.456,113.4432,5],["Sumberjambe","Gunungmalang","Tungro",11.11,-8.068,113.8979,5],["Jombang","Sarimulyo","Kepinding Tanah",8.89,-8.1885,113.3687,5],["Sumberbaru","Rowo Tengah","Kepinding Tanah",6.67,-8.1487,113.4042,5],["Balung","Karangduren","Lalat Daun",3.33,-8.2649,113.4778,5],["Balung","Gumelar","Lalat Daun",2.22,-8.2508,113.5524,5],["Puger","Kasian Timur","Lalat Daun",6.67,-8.3215,113.4836,5],["Puger","Wonosari","Lalat Daun",4.44,-8.3127,113.5053,5],["Jenggawah","Sruni","Lalat Daun",4.44,-8.3136,113.6667,5],["Jelbuk","Sukowiryo","Blas",5.56,-8.523,113.4622,5],["Semboro","Sidomekar","Blas",4.44,-8.2119,113.457,5],["Umbulsari","Tanjungsari","HDB",7.04,-8.2662,113.4427,5],["Umbulsari","Tegalwangi","HDB",5.19,-8.259,113.4708,5],["Semboro","Pondok Joyo","HDB",6.67,-8.1643,113.4219,5],["Semboro","Rejoagung","HDB",6.3,-8.2015,113.4108,5],["Tanggul","Klatakan","HDB",5.19,-8.2068,113.483,5],["Kaliwates","Kebon Agung","HDB",5.56,-8.1456,113.67,5],["Kaliwates","Tegal Besar","HDB",3.33,-8.2073,113.6864,5],["Jelbuk","Jelbuk","HDB",7.78,-8.07795,113.76433,5],["Sumberbaru","Sumberagung","HDB",6.67,-8.1787,113.3789,5],["Sukorambi","Sukorambi","HDB",6.67,-8.1547,113.3144,5],["Bangsalsari","Bangsalsari","HDB",5.56,-8.1247,113.3144,5],["Pakusari","Bedadung","HDB",6.67,-8.1242,113.765,5],["Pakusari","Jatian","HDB",8.89,-8.051,113.851,5],["Sumberjambe","Randuagung","HDB",3.33,-8.068,113.8979,5],["Sumberjambe","Jambearum","HDB",5.56,-8.1068,113.8859,5],["Rambipuji","Gugut","HDB",5.55,-8.181,113.6053,5],["Rambipuji","Rambigundam","HDB",4.44,-8.1961,113.625,5],["Rambipuji","Kaliwining","HDB",6.67,-8.2136,113.6192,5],["Kencong","Kencong","PBP",12.22,-8.2796,113.3586,5],["Umbulsari","Paleran","PBP",5.42,-8.2168,113.4868,5],["Kaliwates","Mangli","PBP",5.81,-8.1855,113.6453,5],["Ambulu","Karanganyar","PBP",6.67,-8.3308,113.56255,5],["Sumbersari","Kranjingan","Tikus",26.14,-8.20748,113.7187,5],["Tanggul","Darungan","Tikus",0.0,-8.1527,113.4845,5],["Jombang","Jombang","Tikus",7.78,-8.2602,113.3488,5],["Jenggawah","Cangkring","Tikus",10.0,-8.284,113.6776,5],["Jenggawah","Jenggawah","Tikus",10.0,-8.2558,113.6585,5],["Jenggawah","wonojati","Tikus",0.0,-8.3043,113.6601,5],["Mayang","Mrawan","Tikus",4.0,-8.20291,113.76225,5],["Mayang","Mayang","Tikus",10.94,-8.19249,113.78096,5],["Tempurejo","Tempurejo","Tikus",10.0,-8.30769,113.67685,5],["Tempurejo","Tempurejo","Tikus",12.62,-8.30766,113.67687,5],["Gumukmas","Kepanjen","Tikus",7.78,-8.3329,113.3735,5],["Gumukmas","Mayangan","Tikus",11.11,-8.3734,113.3887,5],["Kencong","Cakru","Tikus",12.22,-8.2875,113.3887,5],["Sumberbaru","Karangbayat","Tikus",6.67,-8.1017,113.406,5],["Bangsalsari","Bangsalsari","Tikus",6.67,-8.1249,113.3148,5],["Sukowono","Dawuhanmangli","Tikus",0.0,-8.0623,113.8261,5],["Sukorambi","Dukuh Mencek","Tikus",6.67,-8.1015,113.3148,5],["Rambipuji","Rowotamtu","Tikus",10.0,-8.2248,113.5866,5],["Puger","Kasian","Tikus",10.0,-8.3239,113.4568,5],["Jombang","Padomasan","WBC",6.67,-8.2192,113.3522,5],["Sumberbaru","Rowotengah","WBC",0.0,-8.1489,113.4061,5],["Sumberbaru","Sumberagung","WBC",25.71,-8.116,113.4028,5],["Kalisat","Kalisat","WBC",2.96,-8.11133,113.8112,5],["Kalisat","Gambiran","WBC",11.85,-8.16361,113.80688,5],["Sukowono","Baletbaru","WBC",22.22,-8.0751,113.8172,5],["Sukowono","Sumberwaru","WBC",7.78,-8.05631,113.82823,5],["Sukowono","Sukokerto","WBC",5.56,-8.0623,113.8261,5],["Sukowono","Sumberdanti","WBC",0.0,-8.37,113.5042,5],["Sukowono","Sukosari","WBC",12.22,-8.0966,113.845,5],["Sukowono","Sukorejo","WBC",11.11,-8.435,113.5023,5],["Sukowono","Sukowono","WBC",23.33,-8.0512,113.8189,5],["Sumberjambe","Plereyan","WBC",4.44,-8.0593,113.8742,5],["Pakusari","Subo","WBC",0.0,-8.084,113.7586,5],["Ledokombo","Suren","WBC",13.7,-8.15938,113.84423,5],["Ledokombo","Ledokombo","WBC",25.92,-8.11616,113.86319,5],["Arjasa","Kamal","WBC",0.0,-8.09901,113.75127,5],["Bangsalsari","Langkap","WBC",5.56,-8.2109,113.5233,5],["Silo","Sumberjati","WBC",5.18,-8.19369,113.87511,5],["Silo","Sempolan","WBC",9.25,-8.1982,113.86542,5],["Semboro","Semboro","WBC",4.81,-8.1238,113.2557,5],["Semboro","Pondok Joyo","WBC",9.26,-8.1717,113.4069,5],["Umbulsari","Tegalwangi","WBC",4.81,-8.2562,113.4661,5],["Tanggul","Tanggul Kulon","WBC",25.19,-8.1581,113.4434,5],["Ajung","Wirowongso","HPP",3.33,-8.2298,113.6958,5],["Ajung","Sukamakmur","HPP",4.44,-8.2433,113.6444,5],["Jombang","Sarimulyo","Kepinding Tanah",8.89,-8.1885,113.3687,5],["Sumberbaru","Rowo Tengah","Kepinding Tanah",6.67,-8.1487,113.4042,5],["Balung","Karangduren","Lalat Bibit",3.33,-8.2649,113.4778,5],["Balung","Gumelar","Lalat Bibit",2.22,-8.2508,113.5524,5],["Puger","Kasian Timur","Lalat Bibit",6.67,-8.3215,113.4836,5],["Puger","Wonosari","Lalat Bibit",4.44,-8.3127,113.5053,5],["Jenggawah","Sruni","Lalat Bibit",4.44,-8.3136,113.6667,5]];
+const OC={WBC:'#e07f2c',HDB:'#efc23a',Tikus:'#e85b8a',Blas:'#5fb0e8',PBP:'#a98be8',HPP:'#7fd39a'};
+const col=o=>OC[o]||'#c5cfc8';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* hero NDVI */
+const hs=document.getElementById('ndviSvg');
+const drawHero=()=>{const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;const cols=W<420?9:13,rows=Math.round(cols*H/W),cw=W/cols,ch=H/rows;let g='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const cx=cols*.62,cy=rows*.42,c2x=cols*.25,c2y=rows*.75;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const d=Math.min(Math.hypot(c-cx,r-cy)/3.2,Math.hypot(c-c2x,r-c2y)/2.2);let v=Math.min(1,d*.55+rnd()*.25);const pal=['#d8402a','#e8762c','#efc23a','#b5cf4a','#6fb04a','#2f8a43','#1e7a3c'];g+=`<rect class="cell" style="animation-delay:${((r+c)*0.035).toFixed(2)}s" x="${c*cw+1}" y="${r*ch+1}" width="${cw-2}" height="${ch-2}" rx="3" fill="${pal[Math.min(6,Math.floor(v*7))]}" opacity=".92"/>`}
+const ax=cx*cw+cw/2,ay=cy*ch+ch/2;
+g+=`<circle class="ring" cx="${ax}" cy="${ay}" r="${cw*2.2}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>`;
+let path=`M ${cw*.5} ${H-ch*.5}`;for(let i=0;i<5;i++){const y=ay-ch*1.6+i*ch*.8;path+=` L ${ax-cw*2} ${y} L ${ax+cw*2} ${y}`}
+g+=`<path d="${path}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".95"/>`;
+const mo=!matchMedia('(prefers-reduced-motion: reduce)').matches;const dx=ax+cw*2,dy=ay+ch*1.6;g+=`<g ${mo?'':`transform="translate(${dx} ${dy})"`}>${mo?`<animateMotion dur="14s" repeatCount="indefinite" path="${path}" rotate="0"/>`:''}<circle r="${Math.max(16,cw*.55)}" fill="#0f3b24" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="2.5"><line x1="-9" y1="-9" x2="9" y2="9"/><line x1="9" y1="-9" x2="-9" y2="9"/></g><g fill="#efc23a"><circle cx="-9" cy="-9" r="4"/><circle cx="9" cy="-9" r="4"/><circle cx="-9" cy="9" r="4"/><circle cx="9" cy="9" r="4"/></g></g>`;
+if(W>380)g+=`<g font-family="Archivo" font-weight="700" font-size="13"><rect x="${ax-56}" y="${ay-ch*2.2-34}" width="112" height="24" rx="6" fill="#fff"/><text x="${ax}" y="${ay-ch*2.2-17}" text-anchor="middle" fill="#10241a">Zona anomali</text></g>`;
+hs.innerHTML=g};
+const ro1=new ResizeObserver(drawHero);ro1.observe(hs);
+
+/* data map */
+const opts=[...new Set(PTS.map(p=>p[2]))];const cnt={};PTS.forEach(p=>cnt[p[2]]=(cnt[p[2]]||0)+1);opts.sort((a,b)=>cnt[b]-cnt[a]);
+let sel='Semua';
+const chips=document.getElementById('chips');
+const mkChips=()=>{chips.innerHTML=['Semua',...opts.slice(0,6),'Lainnya'].map(o=>`<button data-o="${esc(o)}" aria-pressed="${o===sel}"><i style="--c:${o==='Semua'?'#fff':col(o)}"></i>${esc(o)}</button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.o;mkChips();drawMap();bars()});
+const top6=()=>opts.slice(0,6);
+const vis=p=>sel==='Semua'||(sel==='Lainnya'?!top6().includes(p[2]):p[2]===sel);
+const ms=document.getElementById('mapSvg'),tip=document.getElementById('tip');
+const LO=[113.2,114.0],LA=[-8.36,-7.98];
+const drawMap=()=>{const W=ms.clientWidth,H=ms.clientHeight;if(!W)return;const pad=18,sc=Math.min((W-2*pad)/(LO[1]-LO[0]),(H-2*pad)/((LA[1]-LA[0])*1.01)),ox=(W-sc*(LO[1]-LO[0]))/2,oy=(H-sc*(LA[1]-LA[0]))/2;
+const X=x=>ox+(x-LO[0])*sc,Y=y=>oy+(LA[1]-y)*sc;let g='';
+for(let x=113.2;x<=114.0001;x+=.1)g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${oy}" y2="${H-oy}" stroke="#ffffff12"/>`;
+for(let y=-8.35;y<=-7.98;y+=.05)g+=`<line y1="${Y(y)}" y2="${Y(y)}" x1="${ox}" x2="${W-ox}" stroke="#ffffff12"/>`;
+const v=PTS.filter(vis);const r=W<500?3:4.2;
+v.forEach((p,i)=>{g+=`<circle class="pt" style="animation-delay:${(i%60*0.012).toFixed(3)}s" data-i="${PTS.indexOf(p)}" cx="${X(p[5]).toFixed(1)}" cy="${Y(p[4]).toFixed(1)}" r="${r}" fill="${col(p[2])}" fill-opacity=".8" stroke="#0a2716" stroke-width=".8"/>`});
+const kc={};v.forEach(p=>{(kc[p[0]]=kc[p[0]]||[]).push(p)});
+if(W>520)Object.entries(kc).sort((a,b)=>b[1].length-a[1].length).slice(0,6).forEach(([k,a])=>{const x=X(a.reduce((s,p)=>s+p[5],0)/a.length),y=Y(a.reduce((s,p)=>s+p[4],0)/a.length);g+=`<text x="${x}" y="${y-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" paint-order="stroke" stroke="#0a2716" stroke-width="3" pointer-events="none">${esc(k)}</text>`});
+g+=`<text x="${W-12}" y="${H-12}" text-anchor="end" font-size="12" fill="#9fb5a6">Kabupaten Jember · koordinat GPS</text>`;
+ms.innerHTML=g;document.getElementById('mapNote').textContent=`${v.length} titik berkoordinat ditampilkan${sel==='Semua'?'':' untuk '+sel}. Arahkan kursor atau ketuk titik untuk detail.`};
+const ro2=new ResizeObserver(drawMap);ro2.observe(ms);
+const show=e=>{const c=e.target.closest('circle[data-i]');if(!c){tip.style.display='none';return}const p=PTS[c.dataset.i],b=document.getElementById('map').getBoundingClientRect();
+tip.textContent='';const t=document.createElement('b');t.textContent=`${p[2]} · ${p[3].toString().replace('.',',')}%`;tip.append(t,document.createElement('br'),`Desa ${p[1]}, Kec. ${p[0]}`,document.createElement('br'),`Bulan ${p[6]} 2026`);
+tip.style.display='block';const x=e.clientX-b.left,y=e.clientY-b.top;tip.style.left=Math.min(x+12,b.width-230)+'px';tip.style.top=Math.max(4,y-70)+'px'};
+ms.addEventListener('pointermove',show);ms.addEventListener('click',show);ms.addEventListener('pointerleave',()=>tip.style.display='none');
+const bars=()=>{const mx=cnt[opts[0]];document.getElementById('obars').innerHTML=opts.slice(0,8).map(o=>`<div class="obar"><span>${esc(o)}</span><i style="width:${cnt[o]/mx*100}%;--c:${col(o)}"></i><b>${cnt[o]}</b></div>`).join('');
+const kk={};PTS.filter(vis).forEach(p=>kk[p[0]]=(kk[p[0]]||0)+1);const ks=Object.entries(kk).sort((a,b)=>b[1]-a[1]).slice(0,6),km=ks[0]?ks[0][1]:1;
+document.getElementById('kbars').innerHTML=ks.map(([k,n])=>`<div class="obar"><span>${esc(k)}</span><i style="width:${n/km*100}%;--c:#efc23a"></i><b>${n}</b></div>`).join('')};
+mkChips();bars();
+
+/* algoritma */
+const DZ=[['Blast / potong leher','Pirizol 75 WP 0,025 g/m² atau Score 0,05 ml/m² atau Fujiwan 0,1 ml/m²'],['Hawar daun bakteri / kresek','Besun Elite 0,1 ml/m² dan Agrept 0,001 g/ml'],['Busuk pelepah','Heksakonazol, Difenokonazol, Validamisin A, atau Pencycuron'],['Tungro','Imidakloprid 0,02 ml/m²'],['Bercak cokelat','Mankozeb 0,2 g/m²'],['Gosong palsu','Propikonazol 0,025 ml/m²'],['Bercak cokelat sempit','Benomil, Mankozeb, Carbendazim, atau Difenokonazol 0,05 ml/m²'],['Busuk bulir','Starner 20 WP 20 ml/m²'],['Tidak ada penyakit terdeteksi','Pemeliharaan sawah dengan Mankozeb 0,2 g/m²']];
+const dz=document.getElementById('dz');dz.innerHTML=DZ.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join('');
+let fase='veg',nd='red';
+const seg=(id,set)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);set(b.dataset.v);upd()});
+seg('fase',v=>fase=v);seg('nd',v=>nd=v);dz.addEventListener('change',upd);
+function upd(){document.getElementById('rx').textContent=DZ[dz.value][1];document.getElementById('ph').textContent=fase==='veg'?'2–3 m':'3,5–4 m';document.getElementById('rep').textContent=nd==='red'?'Zona NDVI merah: penyemprotan diulang 2 kali.':'Zona bukan merah: penyemprotan cukup 1 kali.'}
+upd();
+const DP=[['dz-blast.jpg','Blast / potong leher','Pyricularia oryzae','Bercak belah ketupat di daun; pada fase generatif menyerang leher malai.',0],['dz-hdb.jpg','Hawar daun bakteri (kresek)','Xanthomonas oryzae pv. oryzae','Daun menguning dari ujung atau tepi seperti terbakar, lalu mengering.',1],['dz-pelepah.jpg','Busuk pelepah','Rhizoctonia solani','Noda abu-abu kecokelatan memanjang pada pelepah dekat permukaan air.',2],['dz-bercak.jpg','Bercak cokelat','Helminthosporium oryzae','Bercak oval cokelat gelap dengan pusat lebih terang.',4],['dz-gosong.jpg','Gosong palsu','Ustilago virens','Bulir berubah menjadi gumpalan spora kuning-oranye hingga hitam.',5],['dz-sempit.jpg','Bercak cokelat sempit','Cercospora oryzae','Bercak sempit memanjang cokelat kemerahan, sejajar tulang daun.',6],['dz-bulir.jpg','Busuk bulir','Burkholderia sp.','Pangkal bulir bercak cokelat-kehitaman; gabah hampa.',7]];
+document.getElementById('dzg').innerHTML=DP.map((d,i)=>`<article class="dzc"><img src="img/${d[0]}" alt="Gejala ${d[1]} di lahan" loading="lazy"><div><h3>${d[1]}</h3><em>${d[2]}</em><p>${d[3]}</p><div style="display:grid;gap:8px;margin-top:auto"><button class="det" data-i="${i}">Detail lengkap</button><button data-k="${d[4]}">Lihat dosis di simulator</button></div></div></article>`).join('')+`<div class="dzi"><b>8 penyakit</b><p class="small" style="color:#c9dccd;margin:10px 0 0">tercakup dalam algoritma dosis tahun 2 (tujuh di atas ditambah tungro), plus pemeliharaan sawah bila tidak ada penyakit terdeteksi.</p></div>`;
+document.getElementById('dzg').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;dz.value=b.dataset.k;upd();document.getElementById('algoritma').scrollIntoView({behavior:'smooth'})});
+const gal=document.getElementById('gal');const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*((f?f.clientWidth:400)+16),behavior:'smooth'})};
+document.getElementById('gp').addEventListener('click',()=>step(-1));document.getElementById('gn').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+}
+</script>
+<style>
+/* PALET WARNA BERVARIASI: hijau padi + biru langit + jingga senja + kuning gabah + merah NDVI + ungu + toska */
+:root{--sky:#2f7fb0;--sun:#e8762c;--gold:#e0a91f;--red:#d8402a;--vio:#7b5cc7;--teal:#16a39a;--pink:#d9487a;--leaf:#2f8a43}
+
+.hero{background:linear-gradient(100deg,#0f3b24f5 0%,#0f3b24e0 40%,#1b4a5fb3 75%,#c2641fa6 100%),url(img/lahan-sop.jpg) center 60%/cover,#0f3b24}
+.hero h1{background:linear-gradient(90deg,#fff 0%,#fff 55%,#ffd76a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv div:nth-child(1) b{color:#ffd76a}.kv div:nth-child(2) b{color:#7fd3ff}.kv div:nth-child(3) b{color:#ffb27a}.kv div:nth-child(4) b{color:#9fe8a8}
+section.band:not(#data):not(#drone):not(#galeri) .tag{background:color-mix(in srgb,var(--acc,#1d6b3a) 16%,transparent);color:var(--acc,#1d6b3a)}
+#tentang{--acc:var(--sky);background:linear-gradient(180deg,light-dark(#eef6fb,#0e1b22) 0%,var(--bg) 100%)}
+#sistem{--acc:var(--vio);background:linear-gradient(135deg,light-dark(#f4f0fc,#161226) 0%,light-dark(#eef7f6,#0d1f1d) 100%)}
+#produk{--acc:var(--sun);background:linear-gradient(180deg,light-dark(#fff6ec,#22170e) 0%,var(--bg) 100%)}
+#drone{background:radial-gradient(900px 420px at 90% 0%,#1f6f9a 0%,transparent 60%),radial-gradient(700px 400px at 0% 100%,#7b5cc755 0%,transparent 60%),#0b1d2c}
+#drone .dpar div{background:#0b1d2c}
+#data{background:radial-gradient(900px 400px at 100% 0%,#16a39a40 0%,transparent 60%),#0f3b24}
+#penyakit{--acc:var(--red);background:linear-gradient(180deg,light-dark(#fff3ef,#22110e) 0%,light-dark(#fffbe9,#1f1b0c) 100%)}
+#algoritma{--acc:var(--teal);background:linear-gradient(135deg,light-dark(#ecf8f6,#0b1f1d) 0%,light-dark(#f1f3fd,#11152a) 100%)}
+#fgd{--acc:var(--pink);background:linear-gradient(180deg,light-dark(#fdf0f4,#24101a) 0%,light-dark(#fff7ee,#22170e) 100%)}
+#sop{--acc:var(--leaf);background:linear-gradient(180deg,light-dark(#eff8e9,#0f1d0e) 0%,light-dark(#fbfbef,#191a0c) 100%)}
+#peta-jalan{--acc:var(--sky);background:linear-gradient(135deg,light-dark(#eef4fd,#0e1726) 0%,light-dark(#f5f0fd,#171226) 100%)}
+#luaran{--acc:var(--gold);background:linear-gradient(180deg,light-dark(#fff9e6,#1f1a0a) 0%,var(--bg) 100%)}
+#galeri{background:radial-gradient(800px 400px at 100% 0%,#d9487a40 0%,transparent 60%),linear-gradient(135deg,#2a1640 0%,#122a44 100%)}
+#galeri .paddy{filter:hue-rotate(40deg)}
+#tim{--acc:var(--vio);background:linear-gradient(180deg,light-dark(#f3f0fb,#151226) 0%,var(--bg) 100%)}
+#kerja-sama{--acc:var(--teal);background:linear-gradient(180deg,light-dark(#eaf7f5,#0b1d1b) 0%,var(--bg) 100%)}
+footer{background:linear-gradient(120deg,#0f3b24 0%,#123e5c 60%,#2a1640 100%)}
+/* ikon & kartu berwarna bergantian */
+.inov .card:nth-child(6n+1) .ico{background:var(--sky)}.inov .card:nth-child(6n+2) .ico{background:var(--sun)}.inov .card:nth-child(6n+3) .ico{background:var(--leaf)}.inov .card:nth-child(6n+4) .ico{background:var(--vio)}.inov .card:nth-child(6n+5) .ico{background:var(--pink)}.inov .card:nth-child(6n+6) .ico{background:var(--teal)}
+.inov .card{border-top:4px solid transparent}.inov .card:nth-child(6n+1){border-top-color:var(--sky)}.inov .card:nth-child(6n+2){border-top-color:var(--sun)}.inov .card:nth-child(6n+3){border-top-color:var(--leaf)}.inov .card:nth-child(6n+4){border-top-color:var(--vio)}.inov .card:nth-child(6n+5){border-top-color:var(--pink)}.inov .card:nth-child(6n+6){border-top-color:var(--teal)}
+.stats .card:nth-child(1) .num{color:var(--red)}.stats .card:nth-child(2) .num{color:var(--sun)}.stats .card:nth-child(3) .num{color:var(--sky)}.stats .card:nth-child(4) .num{color:var(--vio)}
+.stats .card{background:linear-gradient(160deg,var(--card) 60%,color-mix(in srgb,var(--sky) 8%,var(--card)))}
+.prods .prod:nth-child(1){border-top:5px solid var(--sky)}.prods .prod:nth-child(1) .num{color:var(--sky)}
+.prods .prod:nth-child(2){border-top:5px solid var(--sun)}.prods .prod:nth-child(2) .num{color:var(--sun)}
+.prods .prod:nth-child(3){border-top:5px solid var(--red)}.prods .prod:nth-child(3) .num{color:var(--red)}
+.cmp .bar:last-child i{background:linear-gradient(90deg,var(--teal),var(--leaf))}
+.hw span:nth-child(5n+1){border-color:var(--sky);color:var(--sky)}.hw span:nth-child(5n+2){border-color:var(--vio);color:var(--vio)}.hw span:nth-child(5n+3){border-color:var(--teal);color:var(--teal)}.hw span:nth-child(5n+4){border-color:var(--sun);color:var(--sun)}.hw span:nth-child(5n+5){border-color:var(--pink);color:var(--pink)}
+.dstat div:nth-child(1) b{color:#ffd76a}.dstat div:nth-child(2) b{color:#7fd3ff}.dstat div:nth-child(3) b{color:#ffb27a}.dstat div:nth-child(4) b{color:#f59ab8}.dstat div:nth-child(5) b{color:#9fe8a8}
+.ins div:nth-child(1){border-color:#7fd3ff}.ins div:nth-child(1) b{color:#7fd3ff}.ins div:nth-child(2){border-color:#f59ab8}.ins div:nth-child(2) b{color:#f59ab8}.ins div:nth-child(3){border-color:#ffb27a}.ins div:nth-child(3) b{color:#ffb27a}
+.dpar div:nth-child(1) b{color:#9fe8a8}.dpar div:nth-child(2) b{color:#ffd76a}.dpar div:nth-child(3) b{color:#7fd3ff}.dpar div:nth-child(4) b{color:#c4b0ff}.dpar div:nth-child(5) b{color:#ffb27a}
+.dzc:nth-child(7n+1){--c:var(--red)}.dzc:nth-child(7n+2){--c:var(--gold)}.dzc:nth-child(7n+3){--c:var(--sun)}.dzc:nth-child(7n+4){--c:var(--vio)}.dzc:nth-child(7n+5){--c:var(--pink)}.dzc:nth-child(7n+6){--c:var(--teal)}.dzc:nth-child(7n+7){--c:var(--sky)}
+.dzc{border-top:5px solid var(--c)}.dzc button{border-color:var(--c);color:var(--c)}.dzc button.det{background:var(--c);color:#fff}.dzc button:hover,.dzc button:focus-visible{background:var(--c);color:#fff}
+.dzi{background:linear-gradient(150deg,#7b2d1f,#c2641f)}
+.out{background:linear-gradient(150deg,#0b3a3a,#123e5c)}.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+.wp div:nth-child(1){border-top:4px solid var(--sky)}.wp div:nth-child(2){border-top:4px solid var(--sun)}.wp div:nth-child(3){border-top:4px solid var(--vio)}.wp div:nth-child(4){border-top:4px solid var(--teal)}
+.wp div:nth-child(1) b{color:var(--sky)}.wp div:nth-child(2) b{color:var(--sun)}.wp div:nth-child(3) b{color:var(--vio)}.wp div:nth-child(4) b{color:var(--teal)}
+.ms:nth-child(1) .line{background:linear-gradient(90deg,#9aa79e,var(--sky))}.ms:nth-child(2) .line{background:linear-gradient(90deg,var(--sky),var(--leaf),var(--gold))}.ms:nth-child(3) .line{background:linear-gradient(90deg,var(--gold),var(--sun),var(--red))}
+.pts div:nth-child(7n+1){border-left-color:var(--sky)}.pts div:nth-child(7n+2){border-left-color:var(--pink)}.pts div:nth-child(7n+3){border-left-color:var(--sun)}.pts div:nth-child(7n+4){border-left-color:var(--vio)}.pts div:nth-child(7n+5){border-left-color:var(--leaf)}.pts div:nth-child(7n+6){border-left-color:var(--teal)}.pts div:nth-child(7n+7){border-left-color:var(--red)}
+.who3 .card:nth-child(1){border-top:5px solid var(--sky)}.who3 .card:nth-child(2){border-top:5px solid var(--pink)}.who3 .card:nth-child(3){border-top:5px solid var(--sun)}
+.tahap div:nth-child(9n+1)::before{background:var(--sun)}.tahap div:nth-child(9n+2)::before{background:var(--gold)}.tahap div:nth-child(9n+3)::before{background:var(--leaf)}.tahap div:nth-child(9n+4)::before{background:var(--teal)}.tahap div:nth-child(9n+5)::before{background:var(--sky)}.tahap div:nth-child(9n+6)::before{background:var(--vio)}.tahap div:nth-child(9n+7)::before{background:var(--pink)}.tahap div:nth-child(9n+8)::before{background:var(--red)}.tahap div:nth-child(9n+9)::before{background:#8a6a3a}
+.sopkv div:nth-child(1) b{color:var(--leaf)}.sopkv div:nth-child(2) b{color:var(--sky)}.sopkv div:nth-child(3) b{color:var(--sun)}
+.tabs button[aria-selected=true]{color:var(--leaf);border-color:var(--leaf)}
+.pubs a:nth-child(1){border-top-color:var(--sky)}.pubs a:nth-child(1) .pv{color:var(--sky)}.pubs a:nth-child(2){border-top-color:var(--vio)}.pubs a:nth-child(2) .pv{color:var(--vio)}.pubs a:nth-child(3){border-top-color:var(--sun)}.pubs a:nth-child(3) .pv{color:var(--sun)}
+.tb th{background:color-mix(in srgb,var(--acc,#1d6b3a) 14%,transparent)}
+#dlg{--acc:var(--red)}#dlg h5{color:var(--red)!important}
+.addr div:nth-child(1){--c:var(--sky)!important}.addr div:nth-child(2){--c:var(--sun)!important}.addr div:nth-child(3){--c:var(--leaf)!important}
+.mou ol li::marker{color:var(--teal);font-weight:800}
+#prog{background:linear-gradient(90deg,var(--red),var(--sun),var(--gold),var(--leaf),var(--teal),var(--sky),var(--vio))}
+</style>
+<style>
+/* animasi: aktif hanya bila JS jalan dan pengguna tidak memilih kurangi gerak */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#efc23a,#4fbf72);z-index:50}
+html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.anim .rv.zoom{transform:scale(.94)}html.anim .rv.in{opacity:1;transform:none}
+html.anim .hero h1,html.anim .hero .lede,html.anim .hero .kv,html.anim .logos{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+html.anim .logos{animation-name:pop}html.anim .hero h1{animation-delay:.15s}html.anim .hero .lede{animation-delay:.3s}html.anim .hero .kv{animation-delay:.45s}
+html.anim .hpic>img{animation:kb 18s ease-in-out infinite alternate}html.anim .hpic{animation:up 1s .2s cubic-bezier(.2,.7,.2,1) backwards}
+html.anim #ndvi{animation:pop .8s .7s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.5%,-1%)}}
+html.anim .paddy{animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{background-position:0 bottom}50%{background-position:10px bottom}}
+html.anim #drone .wm{animation:hover 6s ease-in-out infinite}@keyframes hover{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+html.anim .ring{animation:dash 3s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+html.anim .cell{animation:cin .5s backwards}@keyframes cin{from{opacity:0}}
+html.anim .pt{animation:pt .6s cubic-bezier(.3,1.6,.5,1) backwards;transform-box:fill-box;transform-origin:center}@keyframes pt{from{transform:scale(0);opacity:0}}
+.bar i,.obar i{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+html.anim .rx.flash{animation:fl .6s}@keyframes fl{from{opacity:0;transform:translateY(8px)}}
+.gal figure,.aer figure,.dphotos figure,.dzc{overflow:hidden}.gal img,.aer img,.dphotos img,.dzc img{transition:transform .6s ease}
+.gal figure:hover img,.aer figure:hover img,.dphotos figure:hover img,.dzc:hover img{transform:scale(1.06)}
+html.anim .ico{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.card:hover .ico,.step:hover .ico,.dcard:hover .ico{transform:rotate(-8deg) scale(1.1)}
+html.anim .step{transition:transform .3s}.step:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){#prog{display:none}}
+</style>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=document.createElement('div');prog.id='prog';document.body.prepend(prog);
+const onS=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`};addEventListener('scroll',onS,{passive:true});onS();
+const fmt=(v,dec)=>dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('id-ID');
+const counters=[...document.querySelectorAll('.num,.kv b,.dstat b,.ins b,.dpar b,.dzi b')].filter(el=>!/[–→+]|vs/.test(el.textContent)&&/\d/.test(el.textContent));
+const count=el=>{const m=el.textContent.match(/^(\D*)(\d+(?:,\d+)?)(.*)$/s);if(!m)return;const dec=(m[2].split(',')[1]||'').length,end=parseFloat(m[2].replace(',','.'));const t0=performance.now(),dur=1400;
+const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=m[1]+fmt(end*e,dec)+m[3];if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const bars=[...document.querySelectorAll('.bar i')];bars.forEach(b=>{b.dataset.w=b.style.width});
+if(!RM&&'IntersectionObserver' in window){
+document.documentElement.classList.add('anim');
+const sel='.tag,.band h2,.band .lede,.card,.step,.dzc,.dzi,.oi,.team,.pubs a,.covers figure,.dcard,.aer figure,.dphotos figure,.dfig,.ms,.wp div,.figs figure,.out,.ins div,.dpar,.dstat,.mou>div,.cmp,#map,.side,.chips,.hw span';
+const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero'));
+els.forEach(e=>{const sib=[...e.parentNode.children].filter(c=>c.matches(sel));const i=sib.indexOf(e);e.style.setProperty('--d',Math.min(i,8)*0.08+'s');e.classList.add('rv');if(e.matches('.covers figure,.aer figure,.dfig,#map'))e.classList.add('zoom')});
+bars.forEach(b=>b.style.width='0');
+const seen=new WeakSet();
+const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const e=en.target;e.classList.add('in');io.unobserve(e);
+e.querySelectorAll&&e.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w);
+[e,...(e.querySelectorAll?e.querySelectorAll('*'):[])].forEach(x=>{if(counters.includes(x)&&!seen.has(x)){seen.add(x);count(x)}})}},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+els.forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const e=en.target;io2.unobserve(e);if(!seen.has(e)){seen.add(e);count(e)}}},{threshold:.4});
+counters.forEach(c=>io2.observe(c));
+}
+const rx=document.getElementById('rx');if(rx){new MutationObserver(()=>{rx.classList.remove('flash');void rx.offsetWidth;rx.classList.add('flash')}).observe(rx,{childList:true,characterData:true,subtree:true})}
+}
+</script>
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const tbl=(rows,cls='tb stack')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+rows[0].map(h=>'<th>'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+E(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+fetch('content.json').then(r=>r.json()).then(C=>{
+ $('klas').innerHTML=C.klas;
+ const dlg=$('dlg');
+ const open=i=>{const d=C.dz[i];if(!d)return;
+  $('dlgB').innerHTML=`<span class="tag">Laporan Akhir RIKUB 2025</span><h2 id="dlgT" style="margin:10px 0 2px">${E(d.name)}</h2><em>${E(d.latin)}</em>
+  <div class="dph"><img src="img/${['dz-blast.jpg','dz-hdb.jpg','dz-pelepah.jpg','dz-bercak.jpg','dz-gosong.jpg','dz-sempit.jpg','dz-bulir.jpg'][i]}" alt="Gejala ${E(d.name)} foto 1"><img src="img/${E(d.photo2)}" alt="Gejala ${E(d.name)} foto 2"><div><h3 style="border:0;margin:0;padding:0">Gejala penyakit</h3>${d.gejala.map(p=>'<p>'+E(p)+'</p>').join('')}</div></div>
+  <h3>Rekomendasi pengendalian</h3>${d.rek.map(p=>'<p>'+E(p)+'</p>').join('')}
+  <h3>Kondisi tanah di titik serangan <span class="small">(${d.n} sampel sensor tanah 7-in-1, Oktober–November 2025)</span></h3>
+  <div class="dg2"><div><h5>Statistik deskriptif</h5>${d.stat}</div><div><h5>Korelasi antarparameter</h5>${d.cor}<p class="small">Statistik dan korelasi dihitung ulang dari data sensor pada laporan.</p></div></div>
+  ${d.ana?'<h3>Analisis dan interpretasi laporan</h3>'+d.ana:''}
+  ${d.charts.length?'<h3>Grafik hubungan parameter</h3><div class="chs">'+d.charts.map(c=>`<img src="img/${E(c)}" alt="Grafik hubungan parameter tanah ${E(d.name)}" loading="lazy">`).join('')+'</div>':''}
+  <details class="raw"><summary>Data sensor lengkap (${d.n} sampel)</summary>${d.raw}</details>`;
+  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+ $('dzg').addEventListener('click',e=>{const b=e.target.closest('button.det');if(b)open(+b.dataset.i)});
+ $('dlgX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ /* dataset */
+ const R=C.rows,K=[...new Set(R.map(r=>r[1]))].sort(),O=[...new Set(R.map(r=>r[6]))].sort();
+ $('fK').innerHTML+=K.map(k=>`<option>${E(k)}</option>`).join('');$('fO').innerHTML+=O.map(k=>`<option>${E(k)}</option>`).join('');
+ let pg=0;const PS=20;
+ const rend=()=>{const k=$('fK').value,o=$('fO').value,q=$('fQ').value.toLowerCase().trim();
+  const f=R.filter(r=>(!k||r[1]===k)&&(!o||r[6]===o)&&(!q||(r[2]+' '+r[4]).toLowerCase().includes(q)));
+  const n=Math.max(1,Math.ceil(f.length/PS));pg=Math.min(pg,n-1);
+  $('dsB').innerHTML=f.slice(pg*PS,pg*PS+PS).map(r=>'<tr>'+r.map(c=>'<td>'+E(c)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="10">Tidak ada data yang cocok.</td></tr>';
+  $('pI').textContent=`${f.length} data · halaman ${pg+1} dari ${n}`;$('pP').disabled=pg===0;$('pN').disabled=pg>=n-1};
+ ['fK','fO'].forEach(id=>$(id).addEventListener('change',()=>{pg=0;rend()}));$('fQ').addEventListener('input',()=>{pg=0;rend()});
+ $('pP').addEventListener('click',()=>{pg--;rend()});$('pN').addEventListener('click',()=>{pg++;rend()});rend();
+ /* FGD */
+ const F=C.fgd;
+ $('fgdId').innerHTML='<table class="tb">'+F.idt.map(r=>`<tr><th style="width:9em">${E(r[0])}</th><td>${E(r[1])}</td></tr>`).join('')+'</table>';
+ $('fgdTu').innerHTML=F.tujuan.map(t=>'<li>'+E(t)+'</li>').join('');$('fgdAg').innerHTML=F.agenda.map(t=>'<li>'+E(t)+'</li>').join('');
+ const para=a=>a.map(t=>/^[a-z].*;$|^serta /.test(t)?'<p style="margin:0 0 4px">• '+E(t)+'</p>':'<p style="font-size:15px">'+E(t)+'</p>').join('');
+ $('fgdW').innerHTML=para(F.wawan);$('fgdR').innerHTML=para(F.rahmi);$('fgdF').innerHTML=para(F.farel);
+ $('fgdMx').querySelector('tbody').innerHTML=F.mx.map(r=>'<tr>'+r.map(c=>'<td>'+E(c)+'</td>').join('')+'</tr>').join('');
+ $('fgdP').innerHTML=F.poin.map(p=>`<div><b>${E(p[0])}</b><p>${E(p[1])}</p></div>`).join('');
+ $('fgdK').innerHTML=F.kes.map(t=>'<p>'+E(t)+'</p>').join('');
+ /* SOP tabs */
+ const T=[['kalender','Kalender operasional'],['pupuk','Jadwal pemupukan'],['air','Pengairan AWD'],['opt','OPT & ambang ekonomi'],['kpi','Indikator kinerja'],['risiko','Titik kritis varietas'],['masalah','Pemecahan masalah']];
+ const tabs=$('sopTabs');tabs.innerHTML=T.map((t,i)=>`<button role="tab" id="tab-${t[0]}" aria-selected="${i===0}" data-t="${t[0]}">${t[1]}</button>`).join('');
+ const show=k=>{for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.t===k);$('sopT').innerHTML=tbl(C.sop[k])};
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+ tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...tabs.children],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;show(bs[n].dataset.t);bs[n].focus()});
+ show('kalender');
+}).catch(()=>{['klas','sopT'].forEach(id=>{$(id).innerHTML='<p class="small">Data tambahan gagal dimuat. Muat ulang halaman.</p>'})});
+}
+</script>
+<button id="totop" aria-label="Kembali ke atas">↑</button>
+<style>#totop{position:fixed;right:18px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#e8762c,#d8402a);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 24px #0004;opacity:0;pointer-events:none;transition:opacity .3s}#totop.show{opacity:1;pointer-events:auto}#totop:focus-visible{outline:3px solid #efc23a}</style>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sl=[...document.querySelectorAll('.hero2 .slide')],D=document.getElementById('hD');let cur=0,tm=null,paused=false;
+D.innerHTML=sl.map((_,i)=>`<button aria-label="Sorotan ${i+1}" aria-current="${i===0}"></button>`).join('');
+const go=n=>{cur=(n+sl.length)%sl.length;sl.forEach((s,i)=>{s.classList.toggle('act',i===cur);s.setAttribute('aria-hidden',i!==cur)});[...D.children].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur){b.style.animation='none';void b.offsetWidth;b.style.animation=''}});arm()};
+const arm=()=>{clearTimeout(tm);if(!RM&&!paused)tm=setTimeout(()=>go(cur+1),6500)};
+D.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...D.children].indexOf(b))});
+document.getElementById('hP').addEventListener('click',()=>go(cur-1));document.getElementById('hN').addEventListener('click',()=>go(cur+1));
+const H=document.querySelector('.hero2');H.addEventListener('mouseenter',()=>{paused=true;clearTimeout(tm)});H.addEventListener('mouseleave',()=>{paused=false;arm()});
+H.addEventListener('focusin',()=>{paused=true;clearTimeout(tm)});H.addEventListener('focusout',()=>{paused=false;arm()});
+let tx=null;H.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});H.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+go(0);
+const nav=document.getElementById('nav'),bg=document.getElementById('burger'),tt=document.getElementById('totop');
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+document.querySelectorAll('.dd>button').forEach(b=>b.addEventListener('click',()=>b.parentNode.classList.toggle('open')));
+const onS=()=>{const y=scrollY;nav.classList.toggle('solid',y>40);tt.classList.toggle('show',y>700)};addEventListener('scroll',onS,{passive:true});onS();
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+const secs=['top','tentang','sistem','produk','drone','data','penyakit','algoritma','fgd','sop','peta-jalan','luaran','galeri','tim','kerja-sama'].map(id=>document.getElementById(id)).filter(Boolean);
+const links=[...document.querySelectorAll('.menu>a')];
+const so=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>so.observe(s));
+}
+</script>
+</body>
+</html>
